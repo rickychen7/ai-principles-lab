@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<title>AI 原理实验室</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@500;700&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<link rel="stylesheet" href="css/main.css">
+</head>
+<body>
+<div class="bg" aria-hidden="true">
+  <div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
+  <div class="vignette"></div><div class="grain"></div>
+</div>
+
+<header class="topbar" id="topbar">
+  <a class="brand" href="#/" aria-label="回到首页">
+    <span class="brand-mark"><i></i><i></i><i></i></span>
+    <span class="brand-name">AI 原理实验室</span>
+  </a>
+  <div class="crumb" id="crumb"></div>
+  <div class="top-actions">
+    <button class="kbtn" id="openPalette" aria-label="搜索章节与概念"><svg viewBox="0 0 20 20" width="15" height="15"><circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M13 13l4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><span>搜索</span><kbd>⌘K</kbd></button>
+    <button class="kbtn icon-only" id="openMenu" aria-label="章节目录"><svg viewBox="0 0 20 20" width="16" height="16"><path d="M3 6h14M3 10h14M3 14h9" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
+  </div>
+  <div class="progress" id="progress"><i></i></div>
+</header>
+
+<nav class="rail" id="rail" aria-label="章节导航"></nav>
+<main id="view" tabindex="-1"></main>
+
+<div class="palette" id="palette" hidden>
+  <div class="palette-box glass-strong" role="dialog" aria-label="搜索">
+    <div class="palette-in"><svg viewBox="0 0 20 20" width="16" height="16"><circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M13 13l4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><input id="paletteInput" placeholder="搜索章节或概念：注意力、softmax、LoRA…" autocomplete="off"></div>
+    <div class="palette-list" id="paletteList"></div>
+  </div>
+</div>
+<div class="menu" id="menu" hidden><div class="menu-box glass-strong" id="menuBox"></div></div>
+<div class="tip glass-strong" id="tip" role="tooltip"></div>
+
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="js/core.js"></script>
+<script defer src="js/ch/01-weighted-sum.js"></script>
+<script defer src="js/ch/02-line-fit.js"></script>
+<script defer src="js/ch/03-gradient.js"></script>
+<script defer src="js/ch/04-softmax.js"></script>
+<script defer src="js/ch/05-matrix.js"></script>
+<script defer src="js/ch/06-backprop.js"></script>
+<script defer src="js/ch/07-network.js"></script>
+<script defer src="js/ch/08-training.js"></script>
+<script defer src="js/ch/09-tokens.js"></script>
+<script defer src="js/ch/10-attention.js"></script>
+<script defer src="js/ch/11-generate.js"></script>
+<script defer src="js/ch/12-alignment.js"></script>
+<script defer src="js/ch/13-diffusion.js"></script>
+<script defer src="js/ch/14-multimodal.js"></script>
+<script defer src="js/ch/15-gen3d.js"></script>
+<script defer src="js/ch/16-agent.js"></script>
+<script defer src="js/ch/17-harness.js"></script>
+<script defer src="js/ch/18-harness-lab.js"></script>
+<script defer src="js/ch/19-compute.js"></script>
+<script defer src="js/ch/20-gpu-cluster.js"></script>
+<script defer src="js/ch/21-serving.js"></script>
+<script defer src="js/ch/22-ai-map.js"></script>
+<script defer src="js/ch/23-mac-train.js"></script>
+<script defer src="js/home.js"></script>
+<script defer src="js/app.js"></script>
+</body>
+</html>

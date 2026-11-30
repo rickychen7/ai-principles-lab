@@ -1,0 +1,413 @@
+/* ==========================================================================
+   core.js — manifest, chapter engine, drawing + UI kit shared by all chapters
+   ========================================================================== */
+(() => {
+'use strict';
+const Lab = window.Lab = {};
+
+/* ---------------- acts & chapter manifest ---------------- */
+Lab.acts = [
+  { n: 1, roman: 'I',   name: '数学地基',   en: 'Foundations', a: '#f4b86f', a2: '#ff8fa3', desc: 'AI 用到的数学只有几块：加权求和、误差、导数、概率、矩阵、链式法则。按年级一块块垒起来。' },
+  { n: 2, roman: 'II',  name: '学习',       en: 'Learning',    a: '#ff9474', a2: '#ffd36e', desc: '把这些数学拼成一台机器：它看着自己的错误，自己调整参数。' },
+  { n: 3, roman: 'III', name: '语言',       en: 'Language',    a: '#6fe3f0', a2: '#8fb2ff', desc: '词变成向量，注意力决定看谁，一次只猜下一个字——大语言模型就这么多。' },
+  { n: 4, roman: 'IV',  name: '图像',       en: 'Images',      a: '#b79bff', a2: '#ff8fd0', desc: '生成一张图，是从一团纯噪声出发，沿着学到的方向一步步走回来。' },
+  { n: 5, roman: 'V',   name: '多模态',     en: 'Multimodal',  a: '#8ff0b8', a2: '#6fe3f0', desc: '图片、文字、三维模型，最后都被切成同一种东西：token。' },
+  { n: 6, roman: 'VI',  name: '智能体',     en: 'Agents',      a: '#c6f36f', a2: '#6fe3f0', desc: '给模型一双手：调用工具、观察结果、再想下一步。外面再套一层工程外壳，就成了能干活的智能体。' },
+  { n: 7, roman: 'VII', name: '算力与 Infra', en: 'Infrastructure', a: '#9fbaff', a2: '#e2e8ff', desc: '显存、算力、带宽决定能做什么。从一张 GPU 到上万张的集群：怎么训练，怎么把模型送到每个用户面前。' },
+  { n: 8, roman: 'VIII', name: '全景与实战', en: 'The Map & Practice', a: '#ffd36e', a2: '#ff8fa3', desc: '把整条链路从芯片到应用摊开看一遍。然后，在你的 M5 上真正训练一次。' },
+];
+// grade labels: 小学/初中/高中/大学 for act I, then 原理, 实战
+Lab.manifest = [
+  { id: 'weighted-sum', act: 1, grade: '小学', title: '加权求和',   en: 'Weighted Sum',     lede: '神经网络最小的零件，是一道小学乘法题。' },
+  { id: 'line-fit',     act: 1, grade: '初中', title: '函数与误差', en: 'Functions & Error', lede: '模型就是带旋钮的函数；训练，就是拧旋钮让误差变小。' },
+  { id: 'gradient',     act: 1, grade: '高中', title: '导数与下山', en: 'Going Downhill',    lede: '斜率告诉你哪边是下坡。所有 AI 的训练，都在做这件事。' },
+  { id: 'softmax',      act: 1, grade: '高中', title: '指数与概率', en: 'Softmax',           lede: '把一组随便的分数，变成一组加起来等于 100% 的可能性。' },
+  { id: 'matrix',       act: 1, grade: '大学', title: '向量与矩阵', en: 'Vectors & Matrices', lede: '一串数字是一个点，一张数字表格是一种揉捏空间的方式。' },
+  { id: 'backprop',     act: 1, grade: '大学', title: '链式法则',   en: 'Backpropagation',   lede: '误差如何一层层传回去，告诉每一个参数该往哪边改。' },
+  { id: 'network',      act: 2, grade: '原理', title: '神经网络',   en: 'Neural Networks',   lede: '把神经元叠起来，再加一点弯折，就能画出任意形状的边界。' },
+  { id: 'training',     act: 2, grade: '原理', title: '训练的手感', en: 'The Feel of Training', lede: '学习率、批量、调度——同一个模型，训练得好与坏天差地别。' },
+  { id: 'tokens',       act: 3, grade: '原理', title: '词与向量',   en: 'Tokens & Embeddings', lede: '机器不认字。它先把文字切碎，再把每一块变成空间里的一个点。' },
+  { id: 'attention',    act: 3, grade: '原理', title: '注意力',     en: 'Attention',         lede: '每个词都在问：“这句话里，谁和我有关？”' },
+  { id: 'generate',     act: 3, grade: '原理', title: '预测下一个词', en: 'Next Token',       lede: '大语言模型只会做一件事：猜下一个词。然后再猜一个。' },
+  { id: 'alignment',    act: 3, grade: '原理', title: '从预训练到助手', en: 'Pretrain → Assistant', lede: '读完整个互联网的模型，还要再上两门课，才会好好回答问题。' },
+  { id: 'diffusion',    act: 4, grade: '原理', title: '从噪声到图像', en: 'Diffusion',        lede: '把画弄脏很容易。学会把它一点点擦干净，就学会了画画。' },
+  { id: 'multimodal',   act: 5, grade: '原理', title: '万物皆 Token', en: 'Everything is a Token', lede: '一张图切成小方块，就成了一句“话”。从此看和说用同一个大脑。' },
+  { id: 'gen3d',        act: 5, grade: '原理', title: '生成三维',   en: '3D Generation',     lede: '从一句话或一张图，长出一个能转着看的物体。' },
+  { id: 'agent',        act: 6, grade: '应用', title: '智能体循环', en: 'The Agent Loop',    lede: '聊天模型只会说。让它能动手、能看结果、再想下一步，它就成了智能体。' },
+  { id: 'harness',      act: 6, grade: '应用', title: 'Harness 与生态', en: 'Harness & Ecosystem', lede: '同一个模型，套上不同的外壳，就是不同的产品。智能体 = 模型 + Harness。' },
+  { id: 'harness-lab',  act: 6, grade: '应用', title: '解剖 Harness', en: 'Inside the Harness', lede: 'Claude Code、OpenClaw、你自己写的——骨架完全不同。一次任务要调用几次模型？能不能在你的 M5 上跑？' },
+  { id: 'compute',      act: 7, grade: '工程', title: '显存与算力', en: 'Memory & Compute',  lede: '能不能跑，看装不装得下；跑多快，看算力和带宽。' },
+  { id: 'gpu-cluster',  act: 7, grade: '工程', title: '训练集群',   en: 'GPUs & Parallelism', lede: '一张 H100 装不下大模型的训练。上万张卡，怎么分工、怎么通信、坏了怎么办。' },
+  { id: 'serving',      act: 7, grade: '工程', title: '推理服务',   en: 'Inference at Scale', lede: '训练一次，推理亿万次。怎么部署权重、怎么让一台机器同时服务成百上千人。' },
+  { id: 'ai-map',       act: 8, grade: '全景', title: 'AI 全景图谱', en: 'The AI Stack',      lede: '从沙子里的晶体管，到替你干活的智能体。一张图看完整条链路。' },
+  { id: 'mac-train',    act: 8, grade: '实战', title: '在 M5 上训练', en: 'Train on Your Mac', lede: 'MacBook Pro M5 · 32GB。五个任务，从零训练到微调你自己的模型。' },
+];
+Lab.manifest.forEach((m, i) => { m.n = i + 1; });
+Lab.byId = Object.fromEntries(Lab.manifest.map(m => [m.id, m]));
+Lab.actOf = id => Lab.acts[Lab.byId[id].act - 1];
+
+/** Register chapter content: Lab.chapter('id', { learn, steps, setup, takeaway }) */
+Lab.chapter = (id, def) => { Object.assign(Lab.byId[id], def, { ready: true }); };
+
+/* ---------------- glossary (concept links) ---------------- */
+Lab.glossary = {};
+Lab.defineTerms = map => Object.assign(Lab.glossary, map);
+Lab.defineTerms({
+  weight:   { name: '权重', def: '每个输入前面乘的那个数，代表“有多在乎这个输入”。模型的全部知识都存在权重里。', ch: 'weighted-sum' },
+  bias:     { name: '偏置', def: '加在最后的常数，相当于门槛：总分超过多少才“激活”。', ch: 'weighted-sum' },
+  neuron:   { name: '神经元', def: '加权求和 + 偏置 + 一个弯折（激活函数）。神经网络里最小的计算单元。', ch: 'weighted-sum' },
+  loss:     { name: '损失 / 误差', def: '一个数字，衡量模型猜得有多差。训练的全部目标就是让它变小。', ch: 'line-fit' },
+  param:    { name: '参数', def: '模型里可以调的数字（权重和偏置）。GPT 级别的模型有几十亿到上万亿个。', ch: 'line-fit' },
+  gradient: { name: '梯度', def: '每个参数各自的“斜率”合在一起。它指向误差上升最快的方向，反着走就是下山。', ch: 'gradient' },
+  lr:       { name: '学习率', def: '沿梯度每一步走多远。太小学得慢，太大会冲过头甚至发散。', ch: 'gradient' },
+  softmax:  { name: 'softmax', def: '先取 eˣ 让所有分数变正，再除以总和——一组分数就变成了加起来为 1 的概率。', ch: 'softmax' },
+  temperature: { name: '温度', def: '做 softmax 之前把分数除以 T。T 小：更确定、更保守；T 大：更平均、更随机。', ch: 'softmax' },
+  xent:     { name: '交叉熵', def: '−ln(正确答案的概率)。正确答案给得越确定，损失越接近 0。语言模型的训练损失就是它。', ch: 'softmax' },
+  vector:   { name: '向量', def: '一串数字。既可以看成一个箭头，也可以看成空间里的一个点。', ch: 'matrix' },
+  dot:      { name: '点积', def: '对应位置相乘再相加。两个向量方向越一致，点积越大——注意力就靠它判断相关性。', ch: 'matrix' },
+  matrix:   { name: '矩阵', def: '一张数字表格。乘上一个向量，就把整个空间旋转、拉伸、剪切。神经网络的一层就是一个矩阵。', ch: 'matrix' },
+  relu:     { name: 'ReLU', def: '负数变 0，正数不变。最简单的“弯折”，让网络能表达直线以外的形状。', ch: 'matrix' },
+  backprop: { name: '反向传播', def: '用链式法则，从损失出发一层层往回算，得到每个参数的梯度。', ch: 'backprop' },
+  chain:    { name: '链式法则', def: '复合函数的导数 = 每一环导数相乘。反向传播的数学核心。', ch: 'backprop' },
+  layer:    { name: '层', def: '一组并排的神经元。输入经过一层层变换，逐渐变成想要的输出。', ch: 'network' },
+  overfit:  { name: '过拟合', def: '模型把训练数据背下来了，但对没见过的数据表现变差。', ch: 'network' },
+  batch:    { name: '批量 batch', def: '每一步用多少样本一起估计梯度。越大越稳，但每步越贵。', ch: 'training' },
+  token:    { name: 'Token', def: '模型处理文字的最小单位：一个字、一个词或词的一部分。', ch: 'tokens' },
+  embedding:{ name: 'Embedding', def: '把 token 编号查表换成一个向量。意思相近的词，向量也相近。', ch: 'tokens' },
+  attention:{ name: '注意力', def: '每个词用自己的问题 Q 去和其他词的标签 K 做点积，再按比例搬运它们的内容 V。', ch: 'attention' },
+  transformer: { name: 'Transformer', def: '注意力 + 前馈网络，重复堆叠几十层。今天几乎所有大模型的骨架。', ch: 'generate' },
+  autoregressive: { name: '自回归', def: '每次只生成一个 token，把它接到末尾，再预测下一个。', ch: 'generate' },
+  pretrain: { name: '预训练', def: '在海量文本上学“猜下一个词”。模型的知识主要来自这一步。', ch: 'alignment' },
+  sft:      { name: 'SFT 监督微调', def: '用“问题 → 好回答”的示范数据，教模型按指令回答。', ch: 'alignment' },
+  rlhf:     { name: '偏好对齐', def: 'RLHF / DPO / GRPO 等：用人类偏好或可验证的对错，进一步调整模型。', ch: 'alignment' },
+  diffusion:{ name: '扩散模型', def: '学会从带噪声的图里预测“往哪走能更干净”，从纯噪声出发一步步生成图像。', ch: 'diffusion' },
+  cfg:      { name: 'CFG 引导', def: '同时算有提示词和没提示词的预测，把两者的差放大，让画面更贴合提示词。', ch: 'diffusion' },
+  patch:    { name: 'Patch', def: '把图片切成的小方块。每块展平后变成一个向量，就是一个“图像 token”。', ch: 'multimodal' },
+  clip:     { name: '对比学习 / CLIP', def: '让配对的图片和文字向量靠近、不配对的远离，于是图和文住进同一个空间。', ch: 'multimodal' },
+  lora:     { name: 'LoRA', def: '冻结原模型，只训练两块很小的低秩矩阵。显存和存储都省一个数量级。', ch: 'compute' },
+  quant:    { name: '量化', def: '用更少的位数存权重（16 位 → 4 位），体积小 4 倍，效果损失很小。', ch: 'compute' },
+  vram:     { name: '显存', def: '显卡（或 Mac 统一内存）里能放模型的空间。装不下，就跑不了。', ch: 'compute' },
+  mlx:      { name: 'MLX', def: 'Apple 官方的深度学习框架，为 M 系列芯片的统一内存设计，在 Mac 上最快。', ch: 'mac-train' },
+});
+Lab.term = (key, label) => `<button class="term" data-term="${key}">${label || (Lab.glossary[key] ? Lab.glossary[key].name : key)}</button>`;
+Lab.tex = (s, display) => `<span class="tex${display ? ' tex-d' : ''}" data-tex="${encodeURIComponent(s)}"></span>`;
+Lab.formula = s => `<div class="formula">${Lab.tex(s, true)}</div>`;
+Lab.renderMath = root => {
+  root.querySelectorAll('.tex:not(.done)').forEach(el => {
+    const s = decodeURIComponent(el.dataset.tex);
+    if (window.katex) { try { katex.render(s, el, { displayMode: el.classList.contains('tex-d'), throwOnError: false }); } catch (e) { el.textContent = s; } }
+    else el.textContent = s;
+    el.classList.add('done');
+  });
+};
+
+/* ---------------- math & motion utils ---------------- */
+Lab.clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+Lab.lerp = (a, b, t) => a + (b - a) * t;
+/** frame-rate independent smoothing toward target */
+Lab.damp = (cur, target, lambda, dt) => target + (cur - target) * Math.exp(-lambda * dt);
+Lab.ease = {
+  out: t => 1 - Math.pow(1 - t, 3),
+  inOut: t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2,
+  expo: t => t === 1 ? 1 : 1 - Math.pow(2, -10 * t),
+};
+Lab.rng = seed => { let a = seed >>> 0; return () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; };
+Lab.gauss = r => { const u = 1 - r(), v = r(); return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v); };
+Lab.softmax = (z, T = 1) => { const m = Math.max(...z); const e = z.map(v => Math.exp((v - m) / T)); const s = e.reduce((a, b) => a + b, 0); return e.map(v => v / s); };
+Lab.fmt = (v, n = 2) => (Math.abs(v) < 1e-9 ? 0 : v).toFixed(n);
+
+/* ---------------- color ---------------- */
+Lab.C = {
+  fg: '#eef0f7', fg2: 'rgba(238,240,247,.72)', fg3: 'rgba(238,240,247,.48)', fg4: 'rgba(238,240,247,.2)', hair: 'rgba(255,255,255,.08)',
+  amber: '#f4b86f', rose: '#ff8fa3', coral: '#ff9474', gold: '#ffd36e', cyan: '#6fe3f0', blue: '#8fb2ff',
+  violet: '#b79bff', pink: '#ff8fd0', mint: '#8ff0b8', ice: '#9fbaff', red: '#ff7a7a',
+};
+Lab.rgba = (hex, a) => {
+  if (hex.startsWith('rgba')) return hex;
+  const h = hex.replace('#', ''); const n = parseInt(h.length === 3 ? h.split('').map(c => c + c).join('') : h, 16);
+  return `rgba(${n >> 16 & 255},${n >> 8 & 255},${n & 255},${a})`;
+};
+Lab.mix = (h1, h2, t) => {
+  const p = h => { const n = parseInt(h.slice(1), 16); return [n >> 16 & 255, n >> 8 & 255, n & 255]; };
+  const a = p(h1), b = p(h2); return `rgb(${a.map((v, i) => Math.round(v + (b[i] - v) * t)).join(',')})`;
+};
+
+/* ---------------- canvas helpers ---------------- */
+Lab.makeCanvas = parent => {
+  const c = document.createElement('canvas'); parent.prepend(c);
+  const ctx = c.getContext('2d');
+  const o = { c, ctx, w: 0, h: 0, dpr: 1 };
+  o.fit = () => {
+    const r = parent.getBoundingClientRect(); const dpr = Math.min(2, window.devicePixelRatio || 1);
+    o.w = r.width; o.h = r.height; o.dpr = dpr;
+    c.width = Math.round(r.width * dpr); c.height = Math.round(r.height * dpr);
+    c.style.width = r.width + 'px'; c.style.height = r.height + 'px';
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  };
+  o.fit(); return o;
+};
+const FONTS = { sans: '"Inter","Noto Sans SC",system-ui,sans-serif', mono: '"JetBrains Mono",ui-monospace,monospace', serif: '"Instrument Serif","Noto Serif SC",serif', sc: '"Noto Serif SC",serif' };
+Lab.g = {
+  font: (ctx, size, kind = 'sans', weight = 400, italic = false) => { ctx.font = `${italic ? 'italic ' : ''}${weight} ${size}px ${FONTS[kind]}`; },
+  text(ctx, s, x, y, o = {}) {
+    Lab.g.font(ctx, o.size || 12, o.font || 'sans', o.weight || 400, o.italic);
+    ctx.fillStyle = o.color || Lab.C.fg2; ctx.textAlign = o.align || 'left'; ctx.textBaseline = o.base || 'middle';
+    if (o.alpha != null) ctx.globalAlpha = o.alpha;
+    ctx.fillText(s, x, y); ctx.globalAlpha = 1;
+  },
+  circle(ctx, x, y, r, fill, stroke, lw = 1) {
+    ctx.beginPath(); ctx.arc(x, y, Math.max(0, r), 0, Math.PI * 2);
+    if (fill) { ctx.fillStyle = fill; ctx.fill(); }
+    if (stroke) { ctx.strokeStyle = stroke; ctx.lineWidth = lw; ctx.stroke(); }
+  },
+  line(ctx, x1, y1, x2, y2, color, lw = 1, dash) {
+    ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.strokeStyle = color; ctx.lineWidth = lw;
+    if (dash) ctx.setLineDash(dash); ctx.stroke(); if (dash) ctx.setLineDash([]);
+  },
+  arrow(ctx, x1, y1, x2, y2, color, lw = 1.5, head = 8) {
+    const a = Math.atan2(y2 - y1, x2 - x1), len = Math.hypot(x2 - x1, y2 - y1); if (len < 1) return;
+    const hx = x2 - Math.cos(a) * head * .6, hy = y2 - Math.sin(a) * head * .6;
+    Lab.g.line(ctx, x1, y1, hx, hy, color, lw);
+    ctx.beginPath(); ctx.moveTo(x2, y2);
+    ctx.lineTo(x2 - head * Math.cos(a - .42), y2 - head * Math.sin(a - .42));
+    ctx.lineTo(x2 - head * Math.cos(a + .42), y2 - head * Math.sin(a + .42));
+    ctx.closePath(); ctx.fillStyle = color; ctx.fill();
+  },
+  rrect(ctx, x, y, w, h, r) {
+    r = Math.min(r, w / 2, h / 2); ctx.beginPath();
+    ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r);
+    ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath();
+  },
+  glow(ctx, x, y, r, color, a = .5) {
+    const g = ctx.createRadialGradient(x, y, 0, x, y, r);
+    g.addColorStop(0, Lab.rgba(color, a)); g.addColorStop(1, Lab.rgba(color, 0));
+    ctx.fillStyle = g; ctx.fillRect(x - r, y - r, r * 2, r * 2);
+  },
+  /** light axes with ticks for a Lab.view mapping. o: {xt:[..], yt:[..], xl, yl, grid, fmtx, fmty} */
+  axes(ctx, V, o = {}) {
+    const C = Lab.C;
+    (o.xt || []).forEach(v => {
+      const x = V.X(v);
+      if (o.grid) Lab.g.line(ctx, x, V.y, x, V.y + V.h, 'rgba(255,255,255,.045)', 1);
+      Lab.g.text(ctx, o.fmtx ? o.fmtx(v) : String(v), x, V.y + V.h + 14, { align: 'center', size: 11, font: 'mono', color: C.fg3 });
+    });
+    (o.yt || []).forEach(v => {
+      const y = V.Y(v);
+      if (o.grid) Lab.g.line(ctx, V.x, y, V.x + V.w, y, 'rgba(255,255,255,.045)', 1);
+      Lab.g.text(ctx, o.fmty ? o.fmty(v) : String(v), V.x - 10, y, { align: 'right', size: 11, font: 'mono', color: C.fg3 });
+    });
+    Lab.g.line(ctx, V.x, V.y + V.h, V.x + V.w, V.y + V.h, 'rgba(255,255,255,.18)', 1);
+    Lab.g.line(ctx, V.x, V.y, V.x, V.y + V.h, 'rgba(255,255,255,.18)', 1);
+    if (o.xl) Lab.g.text(ctx, o.xl, V.x + V.w, V.y + V.h + 32, { align: 'right', size: 12, color: C.fg3 });
+    if (o.yl) Lab.g.text(ctx, o.yl, V.x, V.y - 16, { align: 'left', size: 12, color: C.fg3 });
+  },
+  /** dotted background grid inside a rect */
+  dots(ctx, x, y, w, h, gap = 28, color = 'rgba(255,255,255,.07)') {
+    ctx.fillStyle = color;
+    for (let i = x + (w % gap) / 2; i <= x + w; i += gap) for (let j = y + (h % gap) / 2; j <= y + h; j += gap) ctx.fillRect(i - .75, j - .75, 1.5, 1.5);
+  },
+};
+
+/** Map a math box [x0,x1]×[y0,y1] into a pixel rect, preserving aspect if square=true */
+Lab.view = (rect, x0, x1, y0, y1, square = false) => {
+  let { x, y, w, h } = rect;
+  if (square) { const s = Math.min(w / (x1 - x0), h / (y1 - y0)); const nw = s * (x1 - x0), nh = s * (y1 - y0); x += (w - nw) / 2; y += (h - nh) / 2; w = nw; h = nh; }
+  return {
+    x, y, w, h,
+    X: v => x + (v - x0) / (x1 - x0) * w,
+    Y: v => y + h - (v - y0) / (y1 - y0) * h,
+    ix: px => x0 + (px - x) / w * (x1 - x0),
+    iy: py => y0 + (y + h - py) / h * (y1 - y0),
+    sx: w / (x1 - x0), sy: h / (y1 - y0),
+  };
+};
+
+/* ---------------- UI kit (lives inside step cards) ---------------- */
+const h = (tag, cls, html) => { const e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; };
+Lab.h = h;
+Lab.ui = {
+  slider(parent, o) {
+    const w = h('label', 'ctl');
+    w.innerHTML = `<div class="ctl-head"><span>${o.label}</span><output></output></div>`;
+    const inp = h('input'); inp.type = 'range'; inp.min = o.min; inp.max = o.max; inp.step = o.step || 'any'; inp.value = o.value;
+    w.appendChild(inp); parent.appendChild(w);
+    const out = w.querySelector('output');
+    const fmt = o.fmt || (v => (+v).toFixed(2));
+    const paint = () => { const p = (inp.value - o.min) / (o.max - o.min) * 100; inp.style.setProperty('--p', p + '%'); out.textContent = fmt(+inp.value); };
+    inp.addEventListener('input', () => { paint(); o.onInput && o.onInput(+inp.value); });
+    paint();
+    return { el: w, input: inp, set(v, fire) { inp.value = v; paint(); if (fire && o.onInput) o.onInput(+inp.value); }, get value() { return +inp.value; } };
+  },
+  seg(parent, o) {
+    const w = h('div', 'seg'); const pill = h('i', 'pill'); w.appendChild(pill);
+    const btns = o.options.map(opt => { const b = h('button', '', opt.label); b.type = 'button'; b.onclick = () => api.set(opt.value, true); w.appendChild(b); return b; });
+    parent.appendChild(w);
+    const place = () => { const i = o.options.findIndex(x => x.value === api.value); const b = btns[i]; if (!b) return; btns.forEach((x, j) => x.classList.toggle('on', j === i)); pill.style.left = b.offsetLeft + 'px'; pill.style.width = b.offsetWidth + 'px'; };
+    const api = { el: w, value: o.value, set(v, fire) { api.value = v; place(); if (fire && o.onChange) o.onChange(v); } };
+    requestAnimationFrame(place); new ResizeObserver(place).observe(w);
+    return api;
+  },
+  button(parent, o) { const b = h('button', 'btn' + (o.primary ? ' primary' : ''), o.label); b.type = 'button'; b.onclick = o.onClick; parent.appendChild(b); return b; },
+  row(parent) { const r = h('div', 'row'); parent.appendChild(r); return r; },
+  readouts(parent, items) {
+    const w = h('div', 'readouts'); parent.appendChild(w);
+    const map = {};
+    items.forEach(([k, label]) => { const r = h('div', 'readout', `<span>${label}</span><b>—</b>`); w.appendChild(r); map[k] = r.querySelector('b'); });
+    return { el: w, set(k, v, cls) { map[k].textContent = v; map[k].className = cls || ''; } };
+  },
+  chips(parent, o) {
+    const w = h('div', 'chips'); parent.appendChild(w);
+    const bs = o.options.map(opt => { const b = h('button', 'chip', opt.label); b.type = 'button'; b.onclick = () => api.set(opt.value, true); w.appendChild(b); return [opt.value, b]; });
+    const api = { el: w, value: o.value, set(v, fire) { api.value = v; bs.forEach(([k, b]) => b.classList.toggle('on', k === v)); if (fire && o.onChange) o.onChange(v); } };
+    api.set(o.value); return api;
+  },
+  code(parent, text) {
+    const pre = h('div', 'code'); pre.textContent = text;
+    pre.innerHTML = pre.innerHTML.replace(/(^|\n)(#[^\n]*)/g, '$1<span class="c">$2</span>');
+    const cp = h('button', 'copy', '复制'); cp.type = 'button';
+    cp.onclick = () => { navigator.clipboard && navigator.clipboard.writeText(text).then(() => { cp.textContent = '已复制'; setTimeout(() => cp.textContent = '复制', 1400); }, () => {}); };
+    const box = h('div', 'code-box'); box.append(pre, cp); parent.appendChild(box); return box;
+  },
+};
+
+/* ---------------- persistence ---------------- */
+Lab.store = {
+  get(k, d) { try { const v = localStorage.getItem('ailab:' + k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
+  set(k, v) { try { localStorage.setItem('ailab:' + k, JSON.stringify(v)); } catch (e) { /* storage unavailable */ } },
+};
+Lab.seen = () => new Set(Lab.store.get('seen', []));
+Lab.markSeen = id => { const s = Lab.seen(); s.add(id); Lab.store.set('seen', [...s]); };
+
+/* ---------------- chapter engine ----------------
+   def.steps: [{ title, body, key?, real?, ui?(el, S, api) }]
+   def.setup(api) -> S: { step?(i, prev), frame?(dt, t), resize?(), destroy?(), noClear? }
+   api.area is the region of the stage not covered by the cards — draw the main visual there. */
+Lab.mountChapter = (view, id, onStep) => {
+  const def = Lab.byId[id], act = Lab.actOf(id);
+  const art = h('article', 'chapter');
+  const total = Lab.manifest.length;
+  const titleChars = [...def.title].map((c, i) => `<span class="split" style="animation-delay:${120 + i * 55}ms">${c === ' ' ? '&nbsp;' : c}</span>`).join('');
+  const next = Lab.manifest[def.n] || null;
+  art.innerHTML = `
+    <section class="ch-hero">
+      <div class="ch-meta"><span class="grade">${def.grade}</span><span>第${['一','二','三','四','五','六','七','八'][act.n - 1]}幕 · ${act.name}</span><span class="ch-num">${String(def.n).padStart(2, '0')} / ${total}</span></div>
+      <h1 class="ch-title">${titleChars}</h1>
+      <div class="ch-en">${def.en}</div>
+      <p class="ch-lede">${def.lede}</p>
+      ${def.learn ? `<div class="ch-learn">${def.learn.map(s => `<span>${s}</span>`).join('')}</div>` : ''}
+      <div class="scroll-cue"><i></i>向下滚动</div>
+    </section>
+    <section class="scrolly">
+      <div class="stage-wrap"><div class="stage"><div class="stage-dom"></div><div class="stage-cap"></div></div></div>
+      <div class="steps">${(def.steps || []).map((s, i) => `
+        <div class="step" data-i="${i}"><div class="card glass">
+          <div class="card-n">${String(i + 1).padStart(2, '0')} / ${String(def.steps.length).padStart(2, '0')}</div>
+          <h3>${s.title}</h3>
+          <div class="body">${s.body || ''}</div>
+          ${s.key ? `<div class="key">${s.key}</div>` : ''}
+          ${s.real ? `<div class="real">${s.real}</div>` : ''}
+          <div class="ui"></div>
+        </div></div>`).join('')}
+      </div>
+    </section>
+    <section class="ch-end">
+      ${def.takeaway ? `<div class="takeaway reveal"><small>带走一句话</small><p>${def.takeaway}</p></div>` : ''}
+      ${next ? `<a class="next-card glass reveal" href="#/c/${next.id}"><div><small>下一章 · ${String(next.n).padStart(2, '0')} · ${next.grade}</small><h4>${next.title}</h4><p>${next.lede}</p></div><span class="arrow"><svg width="20" height="20" viewBox="0 0 20 20"><path d="M4 10h11M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>`
+             : `<a class="next-card glass reveal" href="#/"><div><small>旅程完成</small><h4>回到地图</h4><p>从任何一章重新开始，或者打开终端，开始训练。</p></div><span class="arrow">↺</span></a>`}
+    </section>`;
+  view.replaceChildren(art);
+  Lab.renderMath(art);
+
+  const stageEl = art.querySelector('.stage');
+  const stepsEl = art.querySelector('.steps');
+  const cv = Lab.makeCanvas(stageEl);
+  const api = {
+    cv, ctx: cv.ctx, el: stageEl, dom: stageEl.querySelector('.stage-dom'), cap: stageEl.querySelector('.stage-cap'),
+    get W() { return cv.w; }, get H() { return cv.h; },
+    area: { x: 0, y: 0, w: 0, h: 0 }, A: act.a, A2: act.a2, step: 0, mobile: false,
+  };
+  const computeArea = () => {
+    const W = cv.w, H = cv.h; api.mobile = W < 880;
+    if (api.mobile) api.area = { x: 18, y: 70, w: W - 36, h: Math.max(200, H * .5 - 70) };
+    else {
+      const right = stepsEl.getBoundingClientRect().right;
+      const x = right + Math.min(64, W * .04); api.area = { x, y: 92, w: Math.max(200, W - x - 96), h: H - 92 - 64 };
+    }
+  };
+  computeArea();
+  const S = (def.setup ? def.setup(api) : {}) || {};
+
+  const cards = [...art.querySelectorAll('.step')];
+  (def.steps || []).forEach((s, i) => { if (s.ui) s.ui(cards[i].querySelector('.ui'), S, api); });
+  Lab.renderMath(art);
+
+  let cur = -1;
+  const setStep = i => {
+    if (i === cur) return; const prev = cur; cur = i; api.step = i;
+    cards.forEach((c, j) => c.classList.toggle('active', j === i));
+    S.step && S.step(i, prev);
+    onStep && onStep(i);
+  };
+  // active step = the card nearest the reading line (no dead zones between cards).
+  // Any card you touch or focus becomes active immediately, so controls never go dead.
+  const cardEls = cards.map(c => c.querySelector('.card'));
+  let pickRaf = 0;
+  const pick = () => {
+    pickRaf = 0;
+    const line = innerHeight * (api.mobile ? .62 : .5);
+    let best = cur < 0 ? 0 : cur, bd = Infinity;
+    cardEls.forEach((c, j) => {
+      const r = c.getBoundingClientRect();
+      const d = line < r.top ? r.top - line : line > r.bottom ? line - r.bottom : 0;
+      // hysteresis: keep the current card unless another is clearly closer
+      const dd = j === cur ? d - 40 : d;
+      if (dd < bd) { bd = dd; best = j; }
+    });
+    setStep(best);
+  };
+  const onScroll = () => { if (!pickRaf) pickRaf = requestAnimationFrame(pick); };
+  window.addEventListener('scroll', onScroll, { passive: true });
+  cardEls.forEach((c, j) => {
+    const act = () => setStep(j);
+    c.addEventListener('pointerdown', act); c.addEventListener('focusin', act);
+  });
+  const io = { disconnect() { window.removeEventListener('scroll', onScroll); cancelAnimationFrame(pickRaf); } };
+  setStep(0);
+
+  const ends = new IntersectionObserver(es => es.forEach(e => e.isIntersecting && e.target.classList.add('in')), { threshold: .2 });
+  art.querySelectorAll('.reveal').forEach(e => ends.observe(e));
+
+  // only animate while the stage is on screen
+  let visible = true;
+  const vio = new IntersectionObserver(es => { visible = es[0].isIntersecting; }, { threshold: 0 });
+  vio.observe(art.querySelector('.scrolly'));
+
+  let raf = 0, last = performance.now(), t0 = last, alive = true;
+  const loop = now => {
+    if (!alive) return;
+    const dt = Lab.clamp((now - last) / 1000, 0, .05); last = now;  // first rAF timestamp can precede mount time → never negative
+    if (visible && S.frame) {
+      if (!S.noClear) cv.ctx.clearRect(0, 0, cv.w, cv.h);
+      // one bad frame must never freeze the stage for good
+      try { S.frame(dt, (now - t0) / 1000); } catch (err) { console.error(err); cv.ctx.globalAlpha = 1; cv.ctx.setLineDash([]); }
+    }
+    raf = requestAnimationFrame(loop);
+  };
+  raf = requestAnimationFrame(loop);
+  // debug/verification hook: synchronously advance the stage by `sec` seconds (background tabs throttle rAF)
+  Lab.debugStep = i => { cards[i].scrollIntoView({ block: 'center' }); setStep(i); };
+  Lab.debugAdvance = (sec = 1) => {
+    for (let k = 0; k < Math.round(sec * 60); k++) { if (!S.noClear) cv.ctx.clearRect(0, 0, cv.w, cv.h); S.frame && S.frame(1 / 60, (performance.now() - t0) / 1000 + k / 60); }
+  };
+
+  let rt = 0;
+  const onResize = () => { clearTimeout(rt); rt = setTimeout(() => { cv.fit(); computeArea(); S.resize && S.resize(); }, 60); };
+  window.addEventListener('resize', onResize);
+
+  Lab.markSeen(id);
+  return () => {
+    alive = false; cancelAnimationFrame(raf); io.disconnect(); ends.disconnect(); vio.disconnect();
+    window.removeEventListener('resize', onResize); S.destroy && S.destroy();
+  };
+};
+})();
