@@ -1,4 +1,4 @@
-/* 05 · 大学 · 向量与矩阵 — one plane, two arrows, one grid that gets squeezed and folded */
+/* 大学 · 向量与矩阵 — one plane, two arrows, one grid that gets squeezed and folded */
 (() => {
 const PRESETS = {
   rot:   { label: '旋转 45°', m: [Math.SQRT1_2, -Math.SQRT1_2, Math.SQRT1_2, Math.SQRT1_2] },

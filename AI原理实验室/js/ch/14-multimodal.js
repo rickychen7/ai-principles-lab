@@ -1,4 +1,4 @@
-/* 14 · 万物皆 Token — one running example: a moonlit mountain-lake picture */
+/* 万物皆 Token — one running example: a moonlit mountain-lake picture */
 Lab.chapter('multimodal', {
   learn: ['图片切成 patch', 'patch 排成一句“话”', '对比学习：图文同住一个空间', '一个大脑同时读图和字', '输出也可以是任何模态'],
   takeaway: '多模态的秘密很朴素：先把每种东西都切成 token、放进同一个向量空间，剩下的交给同一个 Transformer。',

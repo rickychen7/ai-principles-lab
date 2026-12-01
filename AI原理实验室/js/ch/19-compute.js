@@ -1,4 +1,4 @@
-/* 18 · 实战 · 显存与算力 — one calculator carried through every step: a stacked memory tower vs the M5 line */
+/* 实战 · 显存与算力 — one calculator carried through every step: a stacked memory tower vs the M5 line */
 (() => {
 const MODELS = [
   { id: '0.6b', name: 'Qwen3-0.6B',    short: '0.6B',     P: 0.596, act: 0.596, L: 28, d: 1024, kv: 115, V: 151936 },

@@ -1,4 +1,4 @@
-/* 13 · 从噪声到图像 — rectified flow on a 2D toy dataset, computed for real.
+/* 从噪声到图像 — rectified flow on a 2D toy dataset, computed for real.
    Each point is one "image". The denoiser is the exact optimum for this finite dataset:
    x̂0(x_t) = Σ w_i x0_i,  w_i ∝ exp(−|x_t − (1−t)x0_i|² / 2t²),  v̂ = (x_t − x̂0) / t   */
 Lab.chapter('diffusion', {

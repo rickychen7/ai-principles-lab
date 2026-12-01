@@ -1,4 +1,4 @@
-/* 06 · 大学 · 链式法则 — one tiny network: x → ×w₁ → ReLU → ×w₂ → (ŷ−y)² */
+/* 大学 · 链式法则 — one tiny network: x → ×w₁ → ReLU → ×w₂ → (ŷ−y)² */
 (() => {
 const X = 2, Y = 4, LR = .02;
 const forward = (w1, w2) => { const a = w1 * X, h = Math.max(0, a), yh = w2 * h, L = (yh - Y) ** 2; return { a, h, yh, L }; };

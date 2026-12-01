@@ -1,4 +1,4 @@
-/* 16 · 智能体循环 — running example: 帮我订周六上海→杭州的高铁（上午出发、二等座、最便宜） */
+/* 智能体循环 — running example: 帮我订周六上海→杭州的高铁（上午出发、二等座、最便宜） */
 (() => {
 const L = Lab;
 L.defineTerms({

@@ -1,4 +1,4 @@
-/* 20 · 工程 · 推理服务 — one running example: one 8×H100 node serving a 70B model to many users */
+/* 工程 · 推理服务 — one running example: one 8×H100 node serving a 70B model to many users */
 (() => {
 const L = window.Lab, C = L.C, g = L.g;
 

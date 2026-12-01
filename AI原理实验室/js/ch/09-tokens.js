@@ -1,4 +1,4 @@
-/* 09 · 词与向量 — running example: 小猫坐在垫子上 */
+/* 词与向量 — running example: 小猫坐在垫子上 */
 (() => {
 const L = Lab;
 // tiny vocabulary (ids are arbitrary but fixed)

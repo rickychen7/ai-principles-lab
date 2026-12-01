@@ -1,4 +1,4 @@
-/* 19 · 工程 · 训练集群 — one running example: training a 70B model on ~15T tokens with H100s */
+/* 工程 · 训练集群 — one running example: training a 70B model on ~15T tokens with H100s */
 (() => {
 const L = window.Lab, C = L.C, g = L.g;
 

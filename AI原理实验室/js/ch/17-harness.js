@@ -1,4 +1,4 @@
-/* 17 · Harness 与生态 — running image: one model core, wrapped in different shells */
+/* Harness 与生态 — running image: one model core, wrapped in different shells */
 (() => {
 const L = Lab;
 

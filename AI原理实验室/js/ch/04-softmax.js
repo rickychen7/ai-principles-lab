@@ -1,4 +1,4 @@
-/* 04 · 高中 · 指数与概率 — one example: scores for the blank in “今天天气真＿” */
+/* 高中 · 指数与概率 — one example: scores for the blank in “今天天气真＿” */
 (() => {
 const WORDS = ['好', '热', '冷', '差', '蓝'];
 const BASE = [2.6, 1.9, 1.1, -0.3, -1.8];

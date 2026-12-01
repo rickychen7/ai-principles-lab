@@ -1,4 +1,4 @@
-/* 02 · 初中 · 函数与误差 — one example: weekly study hours → exam score, fit y = kx + b */
+/* 初中 · 函数与误差 — one example: weekly study hours → exam score, fit y = kx + b */
 (() => {
 const DATA = [[1, 48], [1.5, 53], [2, 52], [3, 59], [3.5, 57], [4, 66], [5, 66], [5.5, 72], [6, 75], [7, 76], [7.5, 85], [8, 84], [9, 91]];
 const mse = (k, b) => DATA.reduce((s, [x, y]) => s + (k * x + b - y) ** 2, 0) / DATA.length;

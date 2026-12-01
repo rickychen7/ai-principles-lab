@@ -1,4 +1,4 @@
-/* 21 · 全景 · AI 全景图谱 — one layered stack, bottom (silicon) to top (apps), carried through every step */
+/* 全景 · AI 全景图谱 — one layered stack, bottom (silicon) to top (apps), carried through every step */
 (() => {
 // bottom → top
 const LAYERS = [

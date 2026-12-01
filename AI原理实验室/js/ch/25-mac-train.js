@@ -1,4 +1,4 @@
-/* 22 · 实战 · 在 M5 上训练 — mission map: five missions on a glowing path + a (simulated) live monitor */
+/* 实战 · 在 M5 上训练 — mission map: five missions on a glowing path + a (simulated) live monitor */
 (() => {
 const STYLE_ID = 'mt-style';
 if (!document.getElementById(STYLE_ID)) {

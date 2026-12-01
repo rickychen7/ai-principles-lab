@@ -1,4 +1,4 @@
-/* 01 · 小学 · 加权求和 — one running example: a term grade = weighted sum of three scores */
+/* 小学 · 加权求和 — one running example: a term grade = weighted sum of three scores */
 Lab.chapter('weighted-sum', {
   learn: ['总评成绩怎么算', '权重 = 在乎程度', '及格线 = 偏置', '一个神经元'],
   takeaway: '一个神经元 = 把输入乘上权重、加起来、过一道门槛。GPT 里有几十亿个这样的小学算术。',

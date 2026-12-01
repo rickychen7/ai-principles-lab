@@ -1,4 +1,4 @@
-/* 18 · 应用 · 解剖 Harness — three skeletons, call budgets, skill loading, local vs cloud on an M5 */
+/* 应用 · 解剖 Harness — three skeletons, call budgets, skill loading, local vs cloud on an M5 */
 (() => {
 const L = Lab, C = Lab.C;
 

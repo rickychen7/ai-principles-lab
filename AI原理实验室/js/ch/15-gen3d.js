@@ -1,4 +1,4 @@
-/* 15 · 生成三维 — one running example: a red-spotted mushroom, a surface of revolution
+/* 生成三维 — one running example: a red-spotted mushroom, a surface of revolution
    rendered with a tiny painter's-algorithm rasteriser on canvas 2D (no WebGL). */
 Lab.chapter('gen3d', {
   learn: ['三种 3D 表示', '点云上的扩散', '多视图 vs 原生 3D', 'UV 展开', '两种上色方式'],

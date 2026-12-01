@@ -1,4 +1,4 @@
-/* 03 · 高中 · 导数与下山 — one example: a ball on an error curve, then on an error surface */
+/* 高中 · 导数与下山 — one example: a ball on an error curve, then on an error surface */
 (() => {
 const f = x => .1 * x ** 4 - .08 * x ** 3 - .85 * x * x + .25 * x + 3;
 const df = x => .4 * x ** 3 - .24 * x * x - 1.7 * x + .25;

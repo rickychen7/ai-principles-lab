@@ -1,4 +1,4 @@
-/* 10 · 注意力 — running example: 小猫坐在垫子上，它很舒服 (hand-designed Q/K/V, live dot products + softmax) */
+/* 注意力 — running example: 小猫坐在垫子上，它很舒服 (hand-designed Q/K/V, live dot products + softmax) */
 (() => {
 const L = Lab;
 const T = ['小猫', '坐', '在', '垫子', '上', '，', '它', '很', '舒服'];

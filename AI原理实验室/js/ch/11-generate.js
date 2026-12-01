@@ -1,4 +1,4 @@
-/* 11 · 预测下一个词 — running example: 小猫坐在 ___ (hand-designed logits, real softmax + sampling) */
+/* 预测下一个词 — running example: 小猫坐在 ___ (hand-designed logits, real softmax + sampling) */
 (() => {
 const L = Lab;
 const CAND = [['垫子', 3.0], ['沙发', 2.3], ['窗台', 1.9], ['阳光下', 1.6], ['门口', 1.1], ['床上', 1.0], ['键盘上', .55], ['屋顶', .3], ['月亮', -.8], ['冰箱', -1.2]];

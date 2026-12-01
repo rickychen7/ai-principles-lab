@@ -1,4 +1,4 @@
-/* 07 · 神经网络 — one running example: two interleaved spirals, a tiny MLP trained live in the browser */
+/* 神经网络 — one running example: two interleaved spirals, a tiny MLP trained live in the browser */
 (() => {
 const L = window.Lab;
 

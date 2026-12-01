@@ -1,4 +1,4 @@
-/* 12 · 从预训练到助手 — running example: 小猫坐在 ___ → a chat question about cats */
+/* 从预训练到助手 — running example: 小猫坐在 ___ → a chat question about cats */
 (() => {
 const L = Lab;
 const CAND = [['垫子', 3.0], ['沙发', 2.3], ['窗台', 1.9], ['阳光下', 1.6], ['门口', 1.1], ['月亮', -.8]];

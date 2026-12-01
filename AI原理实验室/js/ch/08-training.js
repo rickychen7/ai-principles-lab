@@ -1,4 +1,4 @@
-/* 08 · 训练的手感 — one running example: a ball rolling down a long, narrow valley.
+/* 训练的手感 — one running example: a ball rolling down a long, narrow valley.
    Every run below is a real optimisation computed live: gradient + minibatch noise (σ/√B). */
 (() => {
 const L = window.Lab;
