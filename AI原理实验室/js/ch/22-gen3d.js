@@ -16,7 +16,7 @@ Lab.chapter('gen3d', {
     },
     {
       title: '在三维里扩散：一团雾长成物体',
-      body: `<p>第 13 章的公式原封不动搬到三维：每个点 x₀ 混入噪声 ε。</p>
+      body: `<p>第 ${Lab.byId.diffusion.n} 章的公式原封不动搬到三维：每个点 x₀ 混入噪声 ε。</p>
              ${Lab.formula('x_t=(1-t)\\,x_0+t\\,\\varepsilon,\\quad x\\in\\mathbb R^3')}
              <p>模型学会从一团三维的雾里，一步步把点推回蘑菇的表面。</p>`,
       key: '换了数据的形状，原理没变：还是“预测往哪走，走一小步”。',

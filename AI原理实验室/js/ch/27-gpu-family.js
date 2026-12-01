@@ -92,7 +92,7 @@ L.chapter('gpu-family', {
       title: '每一代，都靠更低的精度变快',
       body: `<p>${Lab.term('tensorcore')} 是 GPU 里专做矩阵乘法的电路。数字用的位数越少，同样的电路一次能算的就越多：</p>
              <p>A100 最低到 BF16；H100 加上 <b>FP8</b>，算力翻倍；B200 再加上 <b>FP4</b>，又翻一倍。</p>`,
-      key: '新一代的“快几倍”，很大一部分来自更低的精度。FP8 已经用来训练 DeepSeek-V3；FP4 目前主要用于推理。',
+      key: `新一代的“快几倍”，很大一部分来自更低的精度。FP8 已经用来训练 DeepSeek-V3；FP4 目前主要用于推理。精度变低会损失什么，见第 ${Lab.byId['precision-loss'].n} 章。`,
       ui(el, S) {
         Lab.ui.seg(el, { options: [{ value: 'bf16', label: 'BF16' }, { value: 'fp8', label: 'FP8' }, { value: 'fp4', label: 'FP4' }], value: S.prec, onChange: v => { S.prec = v; } });
       },

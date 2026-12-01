@@ -36,7 +36,7 @@ Lab.chapter('gradient', {
       title: '学习率：步子迈多大',
       body: `<p>同一个起点，换三种步长试试。</p>
              <p><b>太小</b>：稳，但慢得要命。<b>合适</b>：几步就到谷底。<b>太大</b>：一步跨过谷底，在两边来回弹，甚至越弹越远——训练“发散”了。</p>`,
-      key: '学习率是训练里最重要的一个旋钮。第 8 章会在真实训练里再见到它。',
+      key: `学习率是训练里最重要的一个旋钮。第 ${Lab.byId.training.n} 章会在真实训练里再见到它。`,
       ui(el, S) {
         Lab.ui.seg(el, { options: [{ value: .04, label: '太小 0.04' }, { value: .3, label: '合适 0.3' }, { value: 1.15, label: '太大 1.15' }], value: S.lr, onChange: v => { S.lr = v; S.reset(); S.running = true; } });
       },

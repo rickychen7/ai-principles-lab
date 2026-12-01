@@ -22,7 +22,7 @@ Lab.chapter('matrix', {
       title: '点积：两支箭头有多“同向”',
       body: `<p>对应位置相乘再相加：${Lab.tex('a\\cdot b = a_1b_1 + a_2b_2')}。这正是第 1 章的加权求和。</p>
              <p>拖动白色箭头 b 绕一圈：同向时点积最大，垂直时为 0，反向时为负。它等于 b 在 a 上的“影子”长度乘以 a 的长度。</p>`,
-      key: '点积衡量“相似度”。第 10 章的注意力，就是用点积判断两个词有多相关。',
+      key: `点积衡量“相似度”。第 ${Lab.byId.attention.n} 章的注意力，就是用点积判断两个词有多相关。`,
       ui(el, S) { S.ro = Lab.ui.readouts(el, [['dot', 'a · b'], ['ang', '夹角']]); },
     },
     {
@@ -76,7 +76,7 @@ Lab.chapter('matrix', {
       body: `<p>ReLU 只会沿坐标轴折。所以先用矩阵 ${Lab.tex('W')} 和偏置 ${Lab.tex('b')} 把纸转个角度、挪个位置——它们决定<b>折痕落在哪</b>；再由 ReLU 折下去。</p>
              <p>右边是一个随机的小网络（每层 8 个神经元）。细线是折痕，白线是最终的分界线。加层数，看平面被切成多少块。</p>`,
       key: '一层 = 转一下 + 折一刀。折得越多，分界线由越多段短直线拼成，看起来就越像曲线。',
-      real: '第 7 章能把两条螺旋线分开，靠的就是成百上千道折痕拼出的边界。',
+      real: `第 ${Lab.byId.network.n} 章能把两条螺旋线分开，靠的就是成百上千道折痕拼出的边界。`,
       ui(el, S) {
         Lab.ui.slider(el, { label: '层数', min: 1, max: 4, step: 1, value: S.L, fmt: v => `${v} 层`, onInput: v => { S.L = v; S.rebuild(); } });
         Lab.ui.button(Lab.ui.row(el), { label: '换一组随机权重', onClick: () => { S.seed++; S.rebuild(); } });

@@ -8,13 +8,14 @@ const Lab = window.Lab = {};
 /* ---------------- acts & chapter manifest ---------------- */
 Lab.acts = [
   { n: 1, roman: 'I',   name: '数学地基',   en: 'Foundations', a: '#f4b86f', a2: '#ff8fa3', desc: 'AI 用到的数学只有几块：加权求和、误差、导数、概率、矩阵、链式法则。按年级一块块垒起来。' },
-  { n: 2, roman: 'II',  name: '学习',       en: 'Learning',    a: '#ff9474', a2: '#ffd36e', desc: '把这些数学拼成一台机器：它看着自己的错误，自己调整参数。' },
-  { n: 3, roman: 'III', name: '语言',       en: 'Language',    a: '#6fe3f0', a2: '#8fb2ff', desc: '词变成向量，注意力决定看谁，一次只猜下一个字——大语言模型就这么多。' },
-  { n: 4, roman: 'IV',  name: '图像',       en: 'Images',      a: '#b79bff', a2: '#ff8fd0', desc: '生成一张图，是从一团纯噪声出发，沿着学到的方向一步步走回来。' },
-  { n: 5, roman: 'V',   name: '多模态',     en: 'Multimodal',  a: '#8ff0b8', a2: '#6fe3f0', desc: '图片、文字、三维模型，最后都被切成同一种东西：token。' },
-  { n: 6, roman: 'VI',  name: '智能体',     en: 'Agents',      a: '#c6f36f', a2: '#6fe3f0', desc: '给模型一双手：调用工具、观察结果、再想下一步。外面再套一层工程外壳，就成了能干活的智能体。' },
-  { n: 7, roman: 'VII', name: '算力与 Infra', en: 'Infrastructure', a: '#9fbaff', a2: '#e2e8ff', desc: '显存、算力、带宽决定能做什么。从一张 GPU 到上万张的集群：怎么训练，怎么把模型送到每个用户面前。' },
-  { n: 8, roman: 'VIII', name: '全景与实战', en: 'The Map & Practice', a: '#ffd36e', a2: '#ff8fa3', desc: '把整条链路从芯片到应用摊开看一遍。然后，在你的 M5 上真正训练一次。' },
+  { n: 2, roman: 'II',  name: '数学 + 编程', en: 'Numbers in Code', a: '#7fe7d1', a2: '#b8f28a', desc: '纸上的数学搬进电脑：数字变成 0 和 1，有了精度和误差；公式变成几行 Python，交给 PyTorch 和 GPU 去算。' },
+  { n: 3, roman: 'III',  name: '学习',       en: 'Learning',    a: '#ff9474', a2: '#ffd36e', desc: '把这些数学拼成一台机器：它看着自己的错误，自己调整参数。' },
+  { n: 4, roman: 'IV', name: '语言',       en: 'Language',    a: '#6fe3f0', a2: '#8fb2ff', desc: '词变成向量，注意力决定看谁，一次只猜下一个字——大语言模型就这么多。' },
+  { n: 5, roman: 'V',  name: '图像',       en: 'Images',      a: '#b79bff', a2: '#ff8fd0', desc: '生成一张图，是从一团纯噪声出发，沿着学到的方向一步步走回来。' },
+  { n: 6, roman: 'VI',   name: '多模态',     en: 'Multimodal',  a: '#8ff0b8', a2: '#6fe3f0', desc: '图片、文字、三维模型，最后都被切成同一种东西：token。' },
+  { n: 7, roman: 'VII',  name: '智能体',     en: 'Agents',      a: '#c6f36f', a2: '#6fe3f0', desc: '给模型一双手：调用工具、观察结果、再想下一步。外面再套一层工程外壳，就成了能干活的智能体。' },
+  { n: 8, roman: 'VIII', name: '算力与 Infra', en: 'Infrastructure', a: '#9fbaff', a2: '#e2e8ff', desc: '显存、算力、带宽决定能做什么。从一张 GPU 到上万张的集群：怎么训练，怎么把模型送到每个用户面前。' },
+  { n: 9, roman: 'IX', name: '全景与实战', en: 'The Map & Practice', a: '#ffd36e', a2: '#ff8fa3', desc: '把整条链路从芯片到应用摊开看一遍。然后，在你的 M5 上真正训练一次。' },
 ];
 // grade labels: 小学/初中/高中/大学 for act I, then 原理, 实战
 Lab.manifest = [
@@ -24,25 +25,32 @@ Lab.manifest = [
   { id: 'softmax',      act: 1, grade: '高中', title: '指数与概率', en: 'Softmax',           lede: '把一组随便的分数，变成一组加起来等于 100% 的可能性。' },
   { id: 'matrix',       act: 1, grade: '大学', title: '向量与矩阵', en: 'Vectors & Matrices', lede: '一串数字是一个点，一张数字表格是一种揉捏空间的方式。' },
   { id: 'backprop',     act: 1, grade: '大学', title: '链式法则',   en: 'Backpropagation',   lede: '误差如何一层层传回去，告诉每一个参数该往哪边改。' },
-  { id: 'network',      act: 2, grade: '原理', title: '神经网络',   en: 'Neural Networks',   lede: '把神经元叠起来，再加一点弯折，就能画出任意形状的边界。' },
-  { id: 'training',     act: 2, grade: '原理', title: '训练的手感', en: 'The Feel of Training', lede: '学习率、批量、调度——同一个模型，训练得好与坏天差地别。' },
-  { id: 'tokens',       act: 3, grade: '原理', title: '词与向量',   en: 'Tokens & Embeddings', lede: '机器不认字。它先把文字切碎，再把每一块变成空间里的一个点。' },
-  { id: 'attention',    act: 3, grade: '原理', title: '注意力',     en: 'Attention',         lede: '每个词都在问：“这句话里，谁和我有关？”' },
-  { id: 'generate',     act: 3, grade: '原理', title: '预测下一个词', en: 'Next Token',       lede: '大语言模型只会做一件事：猜下一个词。然后再猜一个。' },
-  { id: 'alignment',    act: 3, grade: '原理', title: '从预训练到助手', en: 'Pretrain → Assistant', lede: '读完整个互联网的模型，还要再上两门课，才会好好回答问题。' },
-  { id: 'diffusion',    act: 4, grade: '原理', title: '从噪声到图像', en: 'Diffusion',        lede: '把画弄脏很容易。学会把它一点点擦干净，就学会了画画。' },
-  { id: 'multimodal',   act: 5, grade: '原理', title: '万物皆 Token', en: 'Everything is a Token', lede: '一张图切成小方块，就成了一句“话”。从此看和说用同一个大脑。' },
-  { id: 'gen3d',        act: 5, grade: '原理', title: '生成三维',   en: '3D Generation',     lede: '从一句话或一张图，长出一个能转着看的物体。' },
-  { id: 'agent',        act: 6, grade: '应用', title: '智能体循环', en: 'The Agent Loop',    lede: '聊天模型只会说。让它能动手、能看结果、再想下一步，它就成了智能体。' },
-  { id: 'harness',      act: 6, grade: '应用', title: 'Harness 与生态', en: 'Harness & Ecosystem', lede: '同一个模型，套上不同的外壳，就是不同的产品。智能体 = 模型 + Harness。' },
-  { id: 'harness-lab',  act: 6, grade: '应用', title: '解剖 Harness', en: 'Inside the Harness', lede: 'Claude Code、OpenClaw、你自己写的——骨架完全不同。一次任务要调用几次模型？能不能在你的 M5 上跑？' },
-  { id: 'compute',      act: 7, grade: '工程', title: '显存与算力', en: 'Memory & Compute',  lede: '能不能跑，看装不装得下；跑多快，看算力和带宽。' },
-  { id: 'gpu-family',   act: 7, grade: '工程', title: '显卡家族',   en: 'The GPU Family',    lede: 'A100、H100、H200、B200 有什么不同？字母是架构，数字是档位。一张卡看三个数，再看显存里到底装了什么。' },
-  { id: 'gpu-cluster',  act: 7, grade: '工程', title: '训练集群',   en: 'GPUs & Parallelism', lede: '一张 H100 装不下大模型的训练。上万张卡，怎么分工、怎么通信、坏了怎么办。' },
-  { id: 'kv-cache',     act: 7, grade: '工程', title: 'KV Cache',   en: 'The KV Cache',      lede: '写每个字都要回头看前文。旧字的 K、V 永远不会变，所以算一次就存起来。' },
-  { id: 'serving',      act: 7, grade: '工程', title: '推理服务',   en: 'Inference at Scale', lede: '训练一次，推理亿万次。怎么部署权重、怎么让一台机器同时服务成百上千人。' },
-  { id: 'ai-map',       act: 8, grade: '全景', title: 'AI 全景图谱', en: 'The AI Stack',      lede: '从沙子里的晶体管，到替你干活的智能体。一张图看完整条链路。' },
-  { id: 'mac-train',    act: 8, grade: '实战', title: '在 M5 上训练', en: 'Train on Your Mac', lede: 'MacBook Pro M5 · 32GB。五个任务，从零训练到微调你自己的模型。' },
+  { id: 'bits',         act: 2, grade: '编程', title: '二进制与整数', en: 'Bits & Integers',   lede: '电脑只认 0 和 1。8 个开关能数到 255，再多一个就绕回去。' },
+  { id: 'float',        act: 2, grade: '编程', title: '浮点数',     en: 'Floating Point',    lede: '小数在电脑里是科学计数法：一段管大小，一段管准度。所以 0.1 + 0.2 不等于 0.3。' },
+  { id: 'precision',    act: 2, grade: '编程', title: '精度家族',   en: 'Number Formats',    lede: 'FP32、BF16、FP16、FP8、FP4……位数越少越省越快，但能表示的范围和准度都在缩水。' },
+  { id: 'precision-loss', act: 2, grade: '编程', title: '精度的代价', en: 'Where Precision Breaks', lede: '位数一少，误差会以七种方式冒出来：舍入、上溢、下溢、大数吃小数……每一种都会搞坏训练。' },
+  { id: 'mixed-precision', act: 2, grade: '编程', title: '混合精度训练', en: 'Mixed Precision', lede: '该省的地方用 16 位甚至 8 位，该准的地方留 32 位。现代大模型都这样训练。' },
+  { id: 'math-code',    act: 2, grade: '编程', title: '数学变成代码', en: 'Math → Code',      lede: '向量是一串数组，矩阵乘法是三层循环，求导交给框架自动完成。' },
+  { id: 'ai-tools',     act: 2, grade: '编程', title: 'Python 与 AI 工具箱', en: 'The AI Toolbox', lede: 'Python 写逻辑，PyTorch 管张量和求导，CUDA 让 GPU 干活。再往上，是一整套开源生态。' },
+  { id: 'network',      act: 3, grade: '原理', title: '神经网络',   en: 'Neural Networks',   lede: '把神经元叠起来，再加一点弯折，就能画出任意形状的边界。' },
+  { id: 'training',     act: 3, grade: '原理', title: '训练的手感', en: 'The Feel of Training', lede: '学习率、批量、调度——同一个模型，训练得好与坏天差地别。' },
+  { id: 'tokens',       act: 4, grade: '原理', title: '词与向量',   en: 'Tokens & Embeddings', lede: '机器不认字。它先把文字切碎，再把每一块变成空间里的一个点。' },
+  { id: 'attention',    act: 4, grade: '原理', title: '注意力',     en: 'Attention',         lede: '每个词都在问：“这句话里，谁和我有关？”' },
+  { id: 'generate',     act: 4, grade: '原理', title: '预测下一个词', en: 'Next Token',       lede: '大语言模型只会做一件事：猜下一个词。然后再猜一个。' },
+  { id: 'alignment',    act: 4, grade: '原理', title: '从预训练到助手', en: 'Pretrain → Assistant', lede: '读完整个互联网的模型，还要再上两门课，才会好好回答问题。' },
+  { id: 'diffusion',    act: 5, grade: '原理', title: '从噪声到图像', en: 'Diffusion',        lede: '把画弄脏很容易。学会把它一点点擦干净，就学会了画画。' },
+  { id: 'multimodal',   act: 6, grade: '原理', title: '万物皆 Token', en: 'Everything is a Token', lede: '一张图切成小方块，就成了一句“话”。从此看和说用同一个大脑。' },
+  { id: 'gen3d',        act: 6, grade: '原理', title: '生成三维',   en: '3D Generation',     lede: '从一句话或一张图，长出一个能转着看的物体。' },
+  { id: 'agent',        act: 7, grade: '应用', title: '智能体循环', en: 'The Agent Loop',    lede: '聊天模型只会说。让它能动手、能看结果、再想下一步，它就成了智能体。' },
+  { id: 'harness',      act: 7, grade: '应用', title: 'Harness 与生态', en: 'Harness & Ecosystem', lede: '同一个模型，套上不同的外壳，就是不同的产品。智能体 = 模型 + Harness。' },
+  { id: 'harness-lab',  act: 7, grade: '应用', title: '解剖 Harness', en: 'Inside the Harness', lede: 'Claude Code、OpenClaw、你自己写的——骨架完全不同。一次任务要调用几次模型？能不能在你的 M5 上跑？' },
+  { id: 'compute',      act: 8, grade: '工程', title: '显存与算力', en: 'Memory & Compute',  lede: '能不能跑，看装不装得下；跑多快，看算力和带宽。' },
+  { id: 'gpu-family',   act: 8, grade: '工程', title: '显卡家族',   en: 'The GPU Family',    lede: 'A100、H100、H200、B200 有什么不同？字母是架构，数字是档位。一张卡看三个数，再看显存里到底装了什么。' },
+  { id: 'gpu-cluster',  act: 8, grade: '工程', title: '训练集群',   en: 'GPUs & Parallelism', lede: '一张 H100 装不下大模型的训练。上万张卡，怎么分工、怎么通信、坏了怎么办。' },
+  { id: 'kv-cache',     act: 8, grade: '工程', title: 'KV Cache',   en: 'The KV Cache',      lede: '写每个字都要回头看前文。旧字的 K、V 永远不会变，所以算一次就存起来。' },
+  { id: 'serving',      act: 8, grade: '工程', title: '推理服务',   en: 'Inference at Scale', lede: '训练一次，推理亿万次。怎么部署权重、怎么让一台机器同时服务成百上千人。' },
+  { id: 'ai-map',       act: 9, grade: '全景', title: 'AI 全景图谱', en: 'The AI Stack',      lede: '从沙子里的晶体管，到替你干活的智能体。一张图看完整条链路。' },
+  { id: 'mac-train',    act: 9, grade: '实战', title: '在 M5 上训练', en: 'Train on Your Mac', lede: 'MacBook Pro M5 · 32GB。五个任务，从零训练到微调你自己的模型。' },
 ];
 Lab.manifest.forEach((m, i) => { m.n = i + 1; });
 Lab.byId = Object.fromEntries(Lab.manifest.map(m => [m.id, m]));
@@ -117,6 +125,48 @@ Lab.rng = seed => { let a = seed >>> 0; return () => { a |= 0; a = a + 0x6D2B79F
 Lab.gauss = r => { const u = 1 - r(), v = r(); return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v); };
 Lab.softmax = (z, T = 1) => { const m = Math.max(...z); const e = z.map(v => Math.exp((v - m) / T)); const s = e.reduce((a, b) => a + b, 0); return e.map(v => v / s); };
 Lab.fmt = (v, n = 2) => (Math.abs(v) < 1e-9 ? 0 : v).toFixed(n);
+
+/* ---------------- number formats (shared by the 数学 + 编程 act) ----------------
+   Lab.fp.round(x, f) rounds x to the nearest value representable in format f (round-half-to-even). */
+Lab.fp = (() => {
+  const F = (id, name, E, M, o = {}) => {
+    const bias = 2 ** (E - 1) - 1, emin = 1 - bias, emax = o.emax != null ? o.emax : 2 ** E - 2 - bias;
+    const max = o.max != null ? o.max : (2 - 2 ** -M) * 2 ** emax;
+    return { id, name, E, M, bits: 1 + E + M, bias, emin, emax, max, minNormal: 2 ** emin, minSub: 2 ** (emin - M), inf: o.inf !== false, eps: 2 ** -M, digits: (M + 1) * Math.log10(2), ...o };
+  };
+  const list = [
+    F('fp64', 'FP64', 11, 52, { use: '科学计算；AI 几乎不用' }),
+    F('fp32', 'FP32', 8, 23, { use: '主权重、优化器、累加' }),
+    F('tf32', 'TF32', 8, 10, { use: 'GPU 内部算矩阵乘法时用', bits: 19 }),
+    F('fp16', 'FP16', 5, 10, { use: '早期混合精度训练；推理' }),
+    F('bf16', 'BF16', 8, 7, { use: '现在训练的主流' }),
+    F('e5m2', 'FP8 E5M2', 5, 2, { use: 'FP8 训练里的梯度' }),
+    F('e4m3', 'FP8 E4M3', 4, 3, { inf: false, max: 448, emax: 8, use: 'FP8 训练的前向；DeepSeek-V3 全用它' }),
+    F('fp4', 'FP4 E2M1', 2, 1, { inf: false, emax: 2, use: 'Blackwell 推理' }),
+  ];
+  const byId = Object.fromEntries(list.map(f => [f.id, f]));
+  const rhe = v => { const f = Math.floor(v), d = v - f; return d > .5 ? f + 1 : d < .5 ? f : (f % 2 ? f + 1 : f); };
+  const round = (x, f) => {
+    f = typeof f === 'string' ? byId[f] : f;
+    if (!isFinite(x)) return x;
+    if (f.id === 'fp64') return x;
+    if (f.id === 'fp32') return Math.fround(x);
+    if (x === 0) return 0;
+    const s = Math.sign(x), a = Math.abs(x);
+    const e = Math.max(f.emin, Math.floor(Math.log2(a)));
+    const q = 2 ** (e - f.M);
+    let r = rhe(a / q) * q;
+    if (r > f.max) r = f.inf ? Infinity : f.max;   // 无 inf 的格式：饱和到最大值
+    return s * r;
+  };
+  const fmt = v => {
+    if (v === Infinity) return 'inf'; if (v === -Infinity) return '-inf'; if (Number.isNaN(v)) return 'NaN'; if (v === 0) return '0';
+    const a = Math.abs(v);
+    if (a >= 1e6 || a < 1e-4) { const [m, e] = v.toExponential(2).split('e'); return `${m}×10${(+e < 0 ? '⁻' : '') + String(Math.abs(+e)).split('').map(c => '⁰¹²³⁴⁵⁶⁷⁸⁹'[c]).join('')}`; }
+    return String(+v.toPrecision(7));
+  };
+  return { list, byId, round, fmt };
+})();
 
 /* ---------------- color ---------------- */
 Lab.C = {
@@ -292,7 +342,7 @@ Lab.mountChapter = (view, id, onStep) => {
   const next = Lab.manifest[def.n] || null;
   art.innerHTML = `
     <section class="ch-hero">
-      <div class="ch-meta"><span class="grade">${def.grade}</span><span>第${['一','二','三','四','五','六','七','八'][act.n - 1]}幕 · ${act.name}</span><span class="ch-num">${String(def.n).padStart(2, '0')} / ${total}</span></div>
+      <div class="ch-meta"><span class="grade">${def.grade}</span><span>第${['一','二','三','四','五','六','七','八','九','十'][act.n - 1]}幕 · ${act.name}</span><span class="ch-num">${String(def.n).padStart(2, '0')} / ${total}</span></div>
       <h1 class="ch-title">${titleChars}</h1>
       <div class="ch-en">${def.en}</div>
       <p class="ch-lede">${def.lede}</p>

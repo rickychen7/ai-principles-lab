@@ -56,7 +56,7 @@ Lab.chapter('compute', {
       title: '一个参数，占几个字节？',
       body: `<p>模型文件里装的就是几十亿个 ${Lab.term('param')}。每个数用多少位来存，叫“精度”。</p>
              <p>同一个 Qwen3-8B：FP32 要 33 GB，BF16 是 16 GB，${Lab.term('quant', '量化')}成 4-bit 只要 4.6 GB——这就是笔记本能跑大模型的秘密。</p>`,
-      key: '显存 ≈ 参数量 × 每个参数的字节数。推理时，权重要一次性全部搬进内存。',
+      key: `显存 ≈ 参数量 × 每个参数的字节数。推理时，权重要一次性全部搬进内存。各种精度的来龙去脉见第 ${Lab.byId.precision.n} 章。`,
       ui(el, S) {
         S.ctl.model.push(Lab.ui.chips(el, { options: MODELS.map((m, i) => ({ value: i, label: m.short })), value: S.model, onChange: v => S.setModel(v) }));
         Lab.ui.seg(el, { options: PREC.map(p => ({ value: p.v, label: p.label })), value: S.prec, onChange: v => { S.prec = v; } });
