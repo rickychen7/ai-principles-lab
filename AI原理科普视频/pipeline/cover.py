@@ -1,9 +1,9 @@
 """B站封面：左边大标题，右边是“文字/图片/声音 → 神经网络 → 说话/画画/做事”的示意图。
-usage: python cover.py outdir            # 主版本
-       V=b SUF=_备选 python cover.py outdir  # 备选字体版本"""
+usage: python cover.py ../封面           # 主版本
+       V=b SUF=_备选 python cover.py ../封面  # 备选字体版本"""
 import os, sys, math, random
 from playwright.sync_api import sync_playwright
-OUT = sys.argv[1]
+OUT = sys.argv[1]; os.makedirs(OUT, exist_ok=True)
 random.seed(4)
 GOLD, CYAN, PINK = '#ffd36e', '#6fe3f0', '#ff8fa3'
 # network geometry (right half)
