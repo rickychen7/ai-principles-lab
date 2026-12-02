@@ -47,7 +47,7 @@ L.chapter('seq-models', {
       title: '一个 Transformer 块里有什么',
       body: `<p>一个块只有两个主要部件：<b>注意力</b>（字与字之间交换信息）和<b>前馈网络 MLP</b>（每个字自己消化一下）。每个部件前面做一次归一化（LayerNorm），后面用上一章的残差连接加回去。</p>
              <p>这样的块堆几十层：Llama 3 70B 是 80 层，每一层结构完全一样，只是权重不同。</p>`,
-      key: '可以把它想成一条“残差流”：每个字的向量从下往上流，每一层往里加一点新理解。',
+      key: `可以把它想成一条“残差流”：每个字的向量从下往上流，每一层往里加一点新理解。下一章（第 ${Lab.byId.transformer.n} 章）把它彻底拆开。`,
       ui(el) { Lab.ui.code(el, 'def block(x):\n    x = x + attention(norm(x))  # 字与字交流\n    x = x + mlp(norm(x))        # 各自消化\n    return x\n\nfor layer in layers:  # 堆 80 层\n    x = block(x)'); },
     },
     {

@@ -36,6 +36,7 @@ Lab.manifest = [
   { id: 'training',     act: 3, grade: '原理', title: '训练的手感', en: 'The Feel of Training', lede: '学习率、批量、调度——同一个模型，训练得好与坏天差地别。' },
   { id: 'cnn',          act: 3, grade: '原理', title: '卷积与残差', en: 'CNN & ResNet',       lede: '一个 3×3 的小窗口在图上滑一遍，就能找出边缘。叠几十层，再加一条“抄近道”的连线，就能认出猫。' },
   { id: 'seq-models',   act: 3, grade: '原理', title: '从 RNN 到 Transformer', en: 'RNN → Transformer', lede: '读一句话，可以一个字一个字往下读，也可以所有字同时互相看。后者赢了，它叫 Transformer。' },
+  { id: 'transformer',  act: 3, grade: '原理', title: 'Transformer 全解剖', en: 'Inside the Transformer', lede: '跟着一句话穿过 Llama 3 8B：旋转位置、Q/K/V、32 个头、前馈网络、残差流，最后和 12.8 万个词逐一比对。' },
   { id: 'autoencoder',  act: 3, grade: '原理', title: '编码器与解码器', en: 'AE · VAE · U-Net', lede: '先把一张图压成几个数，再从这几个数画回来。中间那几个数组成的空间，就是生成的地图。' },
   { id: 'gen-methods',  act: 3, grade: '原理', title: '四种生成方法', en: 'How Models Generate', lede: '自回归、GAN、VAE、扩散——同一个任务“画出新样本”，四种完全不同的思路。' },
   { id: 'gen-media',    act: 3, grade: '原理', title: '生成图片与视频', en: 'Images & Video',  lede: '同一张图：一块一块画、从噪声里浮现、先画最有把握的。视频再多一个维度：时间。' },
