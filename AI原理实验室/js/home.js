@@ -25,7 +25,7 @@ L.home = {
         </div>
       </section>
       <section class="journey">
-        <div class="journey-head reveal"><h2>一条路线，${L.acts.length} 幕</h2><p>先垒数学地基，看清数字在电脑里怎么存、怎么算；再理解机器如何学习；然后是语言、图像、多模态、智能体；再看支撑这一切的算力与集群；最后落到你手里的这台电脑。</p></div>
+        <div class="journey-head reveal"><h2>一条路线，${L.acts.length} 幕</h2><p>先垒数学地基，看清数字在电脑里怎么存、怎么算；再理解机器如何学习；然后是语言、图像、多模态；再看 3D 图形学，和 AI 怎么生成 3D；然后是智能体；再看支撑这一切的算力与集群；最后落到你手里的这台电脑。</p></div>
         ${L.acts.map(act => `
           <div class="act-row glass reveal" style="--ra:${act.a}">
             <div class="act-id"><div class="roman">${act.roman}</div><h3>${act.name}</h3><div class="en">${act.en}</div><p>${act.desc}</p></div>

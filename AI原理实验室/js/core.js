@@ -12,10 +12,12 @@ Lab.acts = [
   { n: 3, roman: 'III',  name: '学习',       en: 'Learning',    a: '#ff9474', a2: '#ffd36e', desc: '把这些数学拼成一台机器：它看着自己的错误，自己调整参数。再认识几种常见的网络结构，和让机器“画出新东西”的几种方法。' },
   { n: 4, roman: 'IV', name: '语言',       en: 'Language',    a: '#6fe3f0', a2: '#8fb2ff', desc: '词变成向量，注意力决定看谁，一次只猜下一个字——大语言模型就这么多。' },
   { n: 5, roman: 'V',  name: '图像',       en: 'Images',      a: '#b79bff', a2: '#ff8fd0', desc: '生成一张图，是从一团纯噪声出发，沿着学到的方向一步步走回来。' },
-  { n: 6, roman: 'VI',   name: '多模态',     en: 'Multimodal',  a: '#8ff0b8', a2: '#6fe3f0', desc: '图片、文字、三维模型，最后都被切成同一种东西：token。' },
-  { n: 7, roman: 'VII',  name: '智能体',     en: 'Agents',      a: '#c6f36f', a2: '#6fe3f0', desc: '给模型一双手：调用工具、观察结果、再想下一步。外面再套一层工程外壳，就成了能干活的智能体。' },
-  { n: 8, roman: 'VIII', name: '算力与 Infra', en: 'Infrastructure', a: '#9fbaff', a2: '#e2e8ff', desc: '显存、算力、带宽决定能做什么。从一张 GPU 到上万张的集群：怎么训练，怎么把模型送到每个用户面前。' },
-  { n: 9, roman: 'IX', name: '全景与实战', en: 'The Map & Practice', a: '#ffd36e', a2: '#ff8fa3', desc: '把整条链路从芯片到应用摊开看一遍。然后，在你的 M5 上真正训练一次。' },
+  { n: 6, roman: 'VI',   name: '多模态',     en: 'Multimodal',  a: '#8ff0b8', a2: '#6fe3f0', desc: '图片、声音、文字，最后都被切成同一种东西：token。从此看和说用同一个大脑。' },
+  { n: 7, roman: 'VII', name: '3D 图形学', en: 'Computer Graphics', a: '#ffb38a', a2: '#9fd8ff', desc: '一个 3D 物体在电脑里是什么：顶点、面、法线、UV、贴图，再经过渲染管线变成屏幕上的像素。' },
+  { n: 8, roman: 'VIII', name: 'AI + 3D 生成', en: 'AI for 3D', a: '#b9f27c', a2: '#7fe7d1', desc: 'AI 怎么从一句话或一张图做出 3D 模型：用什么数据训练、形状怎么生成、贴图怎么上色、要算多久。' },
+  { n: 9, roman: 'IX',  name: '智能体',     en: 'Agents',      a: '#c6f36f', a2: '#6fe3f0', desc: '给模型一双手：调用工具、观察结果、再想下一步。外面再套一层工程外壳，就成了能干活的智能体。' },
+  { n: 10, roman: 'X', name: '算力与 Infra', en: 'Infrastructure', a: '#9fbaff', a2: '#e2e8ff', desc: '显存、算力、带宽决定能做什么。从一张 GPU 到上万张的集群：怎么训练，怎么把模型送到每个用户面前。' },
+  { n: 11, roman: 'XI', name: '全景与实战', en: 'The Map & Practice', a: '#ffd36e', a2: '#ff8fa3', desc: '把整条链路从芯片到应用摊开看一遍。然后，在你的 M5 上真正训练一次。' },
 ];
 // grade labels: 小学/初中/高中/大学 for act I, then 原理, 实战
 Lab.manifest = [
@@ -46,17 +48,29 @@ Lab.manifest = [
   { id: 'alignment',    act: 4, grade: '原理', title: '从预训练到助手', en: 'Pretrain → Assistant', lede: '读完整个互联网的模型，还要再上两门课，才会好好回答问题。' },
   { id: 'diffusion',    act: 5, grade: '原理', title: '从噪声到图像', en: 'Diffusion',        lede: '把画弄脏很容易。学会把它一点点擦干净，就学会了画画。' },
   { id: 'multimodal',   act: 6, grade: '原理', title: '万物皆 Token', en: 'Everything is a Token', lede: '一张图切成小方块，就成了一句“话”。从此看和说用同一个大脑。' },
-  { id: 'gen3d',        act: 6, grade: '原理', title: '生成三维',   en: '3D Generation',     lede: '从一句话或一张图，长出一个能转着看的物体。' },
-  { id: 'agent',        act: 7, grade: '应用', title: '智能体循环', en: 'The Agent Loop',    lede: '聊天模型只会说。让它能动手、能看结果、再想下一步，它就成了智能体。' },
-  { id: 'harness',      act: 7, grade: '应用', title: 'Harness 与生态', en: 'Harness & Ecosystem', lede: '同一个模型，套上不同的外壳，就是不同的产品。智能体 = 模型 + Harness。' },
-  { id: 'harness-lab',  act: 7, grade: '应用', title: '解剖 Harness', en: 'Inside the Harness', lede: 'Claude Code、OpenClaw、你自己写的——骨架完全不同。一次任务要调用几次模型？能不能在你的 M5 上跑？' },
-  { id: 'compute',      act: 8, grade: '工程', title: '显存与算力', en: 'Memory & Compute',  lede: '能不能跑，看装不装得下；跑多快，看算力和带宽。' },
-  { id: 'gpu-family',   act: 8, grade: '工程', title: '显卡家族',   en: 'The GPU Family',    lede: 'A100、H100、H200、B200 有什么不同？字母是架构，数字是档位。一张卡看三个数，再看显存里到底装了什么。' },
-  { id: 'gpu-cluster',  act: 8, grade: '工程', title: '训练集群',   en: 'GPUs & Parallelism', lede: '一张 H100 装不下大模型的训练。上万张卡，怎么分工、怎么通信、坏了怎么办。' },
-  { id: 'kv-cache',     act: 8, grade: '工程', title: 'KV Cache',   en: 'The KV Cache',      lede: '写每个字都要回头看前文。旧字的 K、V 永远不会变，所以算一次就存起来。' },
-  { id: 'serving',      act: 8, grade: '工程', title: '推理服务',   en: 'Inference at Scale', lede: '训练一次，推理亿万次。怎么部署权重、怎么让一台机器同时服务成百上千人。' },
-  { id: 'ai-map',       act: 9, grade: '全景', title: 'AI 全景图谱', en: 'The AI Stack',      lede: '从沙子里的晶体管，到替你干活的智能体。一张图看完整条链路。' },
-  { id: 'mac-train',    act: 9, grade: '实战', title: '在 M5 上训练', en: 'Train on Your Mac', lede: 'MacBook Pro M5 · 32GB。五个任务，从零训练到微调你自己的模型。' },
+  { id: 'mesh',         act: 7, grade: '图形', title: '顶点、边与面', en: 'Vertices, Edges, Faces', lede: '再复杂的 3D 模型，拆开都是一堆点，和把点连起来的三角形。' },
+  { id: 'normals',      act: 7, grade: '图形', title: '法线与光照', en: 'Normals & Lighting', lede: '每个面朝哪边，决定了它被照得多亮。一个点积，就是一盏灯。' },
+  { id: 'uv',           act: 7, grade: '图形', title: 'UV 展开',   en: 'UV Unwrapping',     lede: '想给 3D 表面上色，得先把它剪开、摊平成一张纸。' },
+  { id: 'pbr',          act: 7, grade: '图形', title: '贴图与 PBR', en: 'Textures & PBR',    lede: '颜色、凹凸、粗糙、金属——几张贴图，让一个球变成陶瓷、橡胶或黄金。' },
+  { id: 'mesh-health',  act: 7, grade: '图形', title: '网格健康',   en: 'Mesh Health',       lede: '破洞、翻面、一条边连三个面——看着没事的模型，可能根本没法打印。' },
+  { id: 'sdf',          act: 7, grade: '图形', title: 'SDF 与隐式表示', en: 'Signed Distance Fields', lede: '不存表面，只存“离表面有多远”。神经网络最喜欢这种表示。' },
+  { id: 'render-pipeline', act: 7, grade: '图形', title: '渲染管线', en: 'The Rendering Pipeline', lede: '三角形怎么变成屏幕上的像素：变换、光栅化、着色、深度测试。' },
+  { id: 'gen3d',        act: 8, grade: '原理', title: '生成三维：总览', en: '3D Generation',     lede: '从一句话或一张图，长出一个能转着看的物体。先看全貌。' },
+  { id: '3d-data',      act: 8, grade: '原理', title: '3D 训练数据', en: '3D Training Data',  lede: '3D 数据比图片少一万倍。从哪找、怎么洗、一条训练样本里到底有什么。' },
+  { id: '3d-repr',      act: 8, grade: '原理', title: '给 AI 的 3D 表示', en: '3D for Neural Nets', lede: '点云、体素、三平面、潜向量集、3D 高斯、网格 token——选对表示，生成就成功了一半。' },
+  { id: '3d-shape',     act: 8, grade: '原理', title: '出模型：从图到网格', en: 'Image → Shape → Mesh', lede: '一张图进去，一个网格出来：编码、在 3D 潜空间里去噪、解码成距离场、提取三角面。' },
+  { id: '3d-texture',   act: 8, grade: '原理', title: '贴图怎么生成', en: 'Generating Textures', lede: '先按几何画出多个角度，再投回 UV、补洞、去光照、拆成 PBR 材质。' },
+  { id: '3d-compute',   act: 8, grade: '原理', title: '3D 生成的算力账', en: 'Compute for 3D',  lede: '一次生成要走多少步、占多少显存、花几十秒还是几分钟；训练一个 3D 模型又要多少卡。' },
+  { id: 'agent',        act: 9, grade: '应用', title: '智能体循环', en: 'The Agent Loop',    lede: '聊天模型只会说。让它能动手、能看结果、再想下一步，它就成了智能体。' },
+  { id: 'harness',      act: 9, grade: '应用', title: 'Harness 与生态', en: 'Harness & Ecosystem', lede: '同一个模型，套上不同的外壳，就是不同的产品。智能体 = 模型 + Harness。' },
+  { id: 'harness-lab',  act: 9, grade: '应用', title: '解剖 Harness', en: 'Inside the Harness', lede: 'Claude Code、OpenClaw、你自己写的——骨架完全不同。一次任务要调用几次模型？能不能在你的 M5 上跑？' },
+  { id: 'compute',      act: 10, grade: '工程', title: '显存与算力', en: 'Memory & Compute',  lede: '能不能跑，看装不装得下；跑多快，看算力和带宽。' },
+  { id: 'gpu-family',   act: 10, grade: '工程', title: '显卡家族',   en: 'The GPU Family',    lede: 'A100、H100、H200、B200 有什么不同？字母是架构，数字是档位。一张卡看三个数，再看显存里到底装了什么。' },
+  { id: 'gpu-cluster',  act: 10, grade: '工程', title: '训练集群',   en: 'GPUs & Parallelism', lede: '一张 H100 装不下大模型的训练。上万张卡，怎么分工、怎么通信、坏了怎么办。' },
+  { id: 'kv-cache',     act: 10, grade: '工程', title: 'KV Cache',   en: 'The KV Cache',      lede: '写每个字都要回头看前文。旧字的 K、V 永远不会变，所以算一次就存起来。' },
+  { id: 'serving',      act: 10, grade: '工程', title: '推理服务',   en: 'Inference at Scale', lede: '训练一次，推理亿万次。怎么部署权重、怎么让一台机器同时服务成百上千人。' },
+  { id: 'ai-map',       act: 11, grade: '全景', title: 'AI 全景图谱', en: 'The AI Stack',      lede: '从沙子里的晶体管，到替你干活的智能体。一张图看完整条链路。' },
+  { id: 'mac-train',    act: 11, grade: '实战', title: '在 M5 上训练', en: 'Train on Your Mac', lede: 'MacBook Pro M5 · 32GB。五个任务，从零训练到微调你自己的模型。' },
 ];
 Lab.manifest.forEach((m, i) => { m.n = i + 1; });
 Lab.byId = Object.fromEntries(Lab.manifest.map(m => [m.id, m]));
@@ -172,6 +186,56 @@ Lab.fp = (() => {
     return String(+v.toPrecision(7));
   };
   return { list, byId, round, fmt };
+})();
+
+/* ---------------- tiny 3D (shared by the graphics and AI + 3D acts) ----------------
+   Meshes are { v: [[x,y,z]], f: [[a,b,c]], uv?: [[u,v]] } — triangles only. Painter's algorithm on canvas 2D. */
+Lab.m3 = (() => {
+  const sub = (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]], cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
+  const dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2], norm = a => { const l = Math.hypot(a[0], a[1], a[2]) || 1; return [a[0] / l, a[1] / l, a[2] / l]; };
+  const box = () => { const v = []; for (let i = 0; i < 8; i++) v.push([i & 1 ? 1 : -1, i & 2 ? 1 : -1, i & 4 ? 1 : -1]); const q = [[0, 2, 3, 1], [4, 5, 7, 6], [0, 1, 5, 4], [2, 6, 7, 3], [0, 4, 6, 2], [1, 3, 7, 5]]; const f = []; q.forEach(([a, b, c, d]) => { f.push([a, b, c], [a, c, d]); }); return orient({ v, f }); };
+  const sphere = (seg = 16, ring = 10) => { const v = [], f = [], uv = []; for (let j = 0; j <= ring; j++) for (let i = 0; i <= seg; i++) { const th = i / seg * Math.PI * 2, ph = j / ring * Math.PI; v.push([Math.sin(ph) * Math.cos(th), Math.cos(ph), Math.sin(ph) * Math.sin(th)]); uv.push([i / seg, j / ring]); } const W = seg + 1; for (let j = 0; j < ring; j++) for (let i = 0; i < seg; i++) { const a = j * W + i, b = a + 1, c = a + W, d = c + 1; if (j) f.push([a, c, b]); if (j < ring - 1) f.push([b, c, d]); } return orient({ v, f, uv }); };
+  const torus = (seg = 24, ring = 10, R = .7, r = .3) => { const v = [], f = [], uv = []; for (let j = 0; j <= ring; j++) for (let i = 0; i <= seg; i++) { const a = i / seg * Math.PI * 2, b = j / ring * Math.PI * 2; v.push([(R + r * Math.cos(b)) * Math.cos(a), r * Math.sin(b), (R + r * Math.cos(b)) * Math.sin(a)]); uv.push([i / seg, j / ring]); } const W = seg + 1; for (let j = 0; j < ring; j++) for (let i = 0; i < seg; i++) { const a = j * W + i, b = a + 1, c = a + W, d = c + 1; f.push([a, b, c], [b, d, c]); } return orient({ v, f, uv }, c => { const l = Math.hypot(c[0], c[2]) || 1; return [c[0] / l * R, 0, c[2] / l * R]; }); };
+  const orient = (m, core = () => [0, 0, 0]) => { m.f.forEach((f, i) => { const c = [0, 1, 2].map(k => (m.v[f[0]][k] + m.v[f[1]][k] + m.v[f[2]][k]) / 3), n = cross(sub(m.v[f[1]], m.v[f[0]]), sub(m.v[f[2]], m.v[f[0]])); if (dot(n, sub(c, core(c))) < 0) m.f[i] = [f[0], f[2], f[1]]; }); return m; };
+  const rot = (p, ax, ay) => { const cy = Math.cos(ay), sy = Math.sin(ay), cx = Math.cos(ax), sx = Math.sin(ax); const x = p[0] * cy + p[2] * sy, z = -p[0] * sy + p[2] * cy; return [x, p[1] * cx - z * sx, p[1] * sx + z * cx]; };
+  const faceN = (m, f) => norm(cross(sub(m.v[f[1]], m.v[f[0]]), sub(m.v[f[2]], m.v[f[0]])));
+  // vertex normals, accumulated per *position* so duplicated seam / pole vertices share one normal (no visible seam)
+  const vertN = m => { if (m._vn) return m._vn; const key = p => p.map(x => Math.round(x * 1e4)).join(','), acc = new Map(); m.f.forEach(f => { const fn = cross(sub(m.v[f[1]], m.v[f[0]]), sub(m.v[f[2]], m.v[f[0]])); f.forEach(i => { const k = key(m.v[i]), a = acc.get(k) || [0, 0, 0]; a[0] += fn[0]; a[1] += fn[1]; a[2] += fn[2]; acc.set(k, a); }); }); return (m._vn = m.v.map(p => norm(acc.get(key(p)) || [0, 1, 0]))); };
+  /* render: o = { cx, cy, s, ax, ay, mode: 'points'|'wire'|'flat'|'smooth', light, col(faceIndex, shade, n) -> css, cull, wireCol, pointCol, persp } */
+  const render = (ctx, m, o) => {
+    const P = m.v.map(p => { const q = rot(p, o.ax || 0, o.ay || 0), k = o.persp ? 3.2 / (3.2 + q[2]) : 1; return [o.cx + q[0] * o.s * k, o.cy - q[1] * o.s * k, q[2]]; });
+    const L = norm(o.light || [-.4, .6, -.7]);
+    const vn = o.mode === 'smooth' ? vertN(m).map(n => rot(n, o.ax || 0, o.ay || 0)) : null;
+    if (o.mode === 'points') { P.forEach(p => { ctx.fillStyle = o.pointCol || '#fff'; ctx.beginPath(); ctx.arc(p[0], p[1], o.r || 2, 0, 6.283); ctx.fill(); }); return P; }
+    const faces = m.f.map((f, i) => { const z = (P[f[0]][2] + P[f[1]][2] + P[f[2]][2]) / 3; return { f, i, z }; }).sort((a, b) => b.z - a.z);
+    faces.forEach(({ f, i }) => {
+      const a = P[f[0]], b = P[f[1]], c = P[f[2]];
+      const area = (b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0]);
+      const back = area < 0;   // viewer looks along +z; front faces wind with positive screen area
+      if (o.cull !== false && back && o.mode !== 'wire') return;
+      ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]); ctx.lineTo(c[0], c[1]); ctx.closePath();
+      if (o.mode === 'wire') { ctx.strokeStyle = o.wireCol ? o.wireCol(i, back) : back ? 'rgba(255,255,255,.12)' : 'rgba(255,255,255,.6)'; ctx.lineWidth = 1; ctx.stroke(); return; }
+      if (vn) {
+        // smooth shading: split the triangle into k² pieces, each lit with the interpolated vertex normal
+        const k = o.sub || 3, na = vn[f[0]], nb = vn[f[1]], nc = vn[f[2]];
+        const pt = (u, v) => [a[0] + (b[0] - a[0]) * u + (c[0] - a[0]) * v, a[1] + (b[1] - a[1]) * u + (c[1] - a[1]) * v];
+        const nn = (u, v) => norm([0, 1, 2].map(q => na[q] * (1 - u - v) + nb[q] * u + nc[q] * v));
+        const tri = (p1, p2, p3, uc, vc) => { const n = nn(uc, vc), sh = Math.max(0, dot(n, L)); ctx.beginPath(); ctx.moveTo(p1[0], p1[1]); ctx.lineTo(p2[0], p2[1]); ctx.lineTo(p3[0], p3[1]); ctx.closePath(); const col = o.col ? o.col(i, sh, n, f) : `rgba(200,210,230,${.15 + .85 * sh})`; ctx.fillStyle = col; ctx.strokeStyle = col; ctx.lineWidth = .7; ctx.fill(); ctx.stroke(); };
+        for (let u = 0; u < k; u++) for (let v = 0; v < k - u; v++) {
+          tri(pt(u / k, v / k), pt((u + 1) / k, v / k), pt(u / k, (v + 1) / k), (u + 1 / 3) / k, (v + 1 / 3) / k);
+          if (u + v < k - 1) tri(pt((u + 1) / k, v / k), pt((u + 1) / k, (v + 1) / k), pt(u / k, (v + 1) / k), (u + 2 / 3) / k, (v + 2 / 3) / k);
+        }
+        return;
+      }
+      const n = rot(faceN(m, f), o.ax || 0, o.ay || 0);
+      const shade = Math.max(0, dot(n, L));
+      ctx.fillStyle = o.col ? o.col(i, shade, n, f) : `rgba(200,210,230,${.15 + .85 * shade})`;
+      ctx.fill();
+      if (o.edges) { ctx.strokeStyle = o.edges; ctx.lineWidth = .6; ctx.stroke(); }
+    });
+    return P;
+  };
+  return { box, sphere, torus, orient, rot, render, faceN, vertN, norm, dot, cross, sub };
 })();
 
 /* ---------------- color ---------------- */
@@ -348,7 +412,7 @@ Lab.mountChapter = (view, id, onStep) => {
   const next = Lab.manifest[def.n] || null;
   art.innerHTML = `
     <section class="ch-hero">
-      <div class="ch-meta"><span class="grade">${def.grade}</span><span>第${['一','二','三','四','五','六','七','八','九','十'][act.n - 1]}幕 · ${act.name}</span><span class="ch-num">${String(def.n).padStart(2, '0')} / ${total}</span></div>
+      <div class="ch-meta"><span class="grade">${def.grade}</span><span>第${['一','二','三','四','五','六','七','八','九','十','十一','十二'][act.n - 1]}幕 · ${act.name}</span><span class="ch-num">${String(def.n).padStart(2, '0')} / ${total}</span></div>
       <h1 class="ch-title">${titleChars}</h1>
       <div class="ch-en">${def.en}</div>
       <p class="ch-lede">${def.lede}</p>
