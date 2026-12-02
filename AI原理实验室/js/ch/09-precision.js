@@ -16,8 +16,30 @@ const VALS = [
   { v: 1234.567, label: '1234.567' }, { v: 70000, label: '70000' }, { v: 1.2e-7, label: '0.00000012' },
 ];
 const USE = [
-  ['主权重', 'fp32', '训练时保留一份最准的'], ['优化器 Adam m、v', 'fp32', '累计很多步的小量'], ['矩阵乘法里的累加', 'fp32', 'GPU 内部自动做'],
-  ['前向计算、激活值', 'bf16', '主流；DeepSeek-V3 用 FP8 E4M3'], ['梯度', 'bf16', 'FP8 训练时用 E5M2'], ['推理权重', 'bf16', '或量化成 FP8 / INT8 / INT4 / FP4'],
+  ['主权重', 'fp32', '训练时保留一份最准的', [
+    '每一步只把权重改一点点，常常只有原值的十万分之一。',
+    'BF16 里 1.0 旁边最近的数是 1.0078：加上 0.00001 一取整还是 1.0，这一步白做了（下一章「大数吃小数」）。',
+    '要攒几十万步这样的小改动，只有 FP32 的细格子记得住。']],
+  ['优化器 Adam m、v', 'fp32', '累计很多步的小量', [
+    'm、v 是梯度的移动平均：m = 0.9m + 0.1g，v = 0.999v + 0.001g²。每步只混进一点点新信息，又是大数加小数。',
+    'v 存的是梯度的平方：梯度 10⁻⁶，平方就是 10⁻¹²，在 FP16 里直接下溢成 0。',
+    '更新时还要除以 √v，v 变成 0 就会除以 0。']],
+  ['矩阵乘法里的累加', 'fp32', 'GPU 内部自动做', [
+    '一次点积要把几千个乘积加起来，每加一次就舍入一次，误差越积越多。',
+    '用 BF16 累加，2000 个 0.01 加到 4 就加不动了（下一章「累加误差」）。',
+    'Tensor Core 用 16 位或 8 位做乘法，但一律用 FP32 做加法——硬件自动做，代码里看不到。']],
+  ['前向计算、激活值', 'bf16', '主流；DeepSeek-V3 用 FP8 E4M3', [
+    '激活值是训练里最占显存的部分：每一层的中间结果都要留到反向传播时用。',
+    '它们用一次就扔，误差不会一步步累积；神经网络本身也很“抗噪”。',
+    '换成 BF16：显存省一半，Tensor Core 算得快好几倍。DeepSeek-V3 更进一步用了 FP8。']],
+  ['梯度', 'bf16', 'FP8 训练时用 E5M2', [
+    '梯度本来就是“很吵的估计”：每次只用一小批数据算，换一批就不一样，BF16 那点误差淹没在噪声里。',
+    '进优化器之前会先转成 FP32，真正“攒”的那一步仍然在 FP32 里。',
+    'FP8 训练用 E5M2 存梯度：梯度大小从 10⁻⁹ 到 1 都有，需要指数位多一位、范围更大。']],
+  ['推理权重', 'bf16', '或量化成 FP8 / INT8 / INT4 / FP4', [
+    '推理时权重不再更新，没有“攒”的问题，前面那些风险都不存在。',
+    '推理卡在带宽上：每生成一个字都要把全部权重读一遍。权重越小，读得越快。',
+    '所以还能继续压到 8 位、4 位，代价是模型稍微变笨一点。']],
 ];
 
 L.chapter('precision', {
@@ -52,16 +74,20 @@ L.chapter('precision', {
     },
     {
       title: '训练时，各用在哪',
-      body: `<p>一次训练里，不同的数据用不同的格式：需要准的留 FP32，量大的用 16 位甚至 8 位。</p>
-             <p>在 PyTorch 里，格式叫 <b>dtype</b>。一行代码就能换，还能查到每种格式的极限。</p>`,
-      key: '没有“最好的格式”，只有“这一步够用的最省格式”。下一章看省过头会发生什么。',
-      ui(el) { Lab.ui.code(el, 'import torch\nx = torch.randn(3)              # 默认 float32\ny = x.to(torch.bfloat16)        # 换成 BF16\nprint(torch.finfo(torch.float16).max)  # 65504.0\nprint(torch.finfo(torch.bfloat16).eps) # 0.0078125'); },
+      body: `<p>一次训练里，不同的数据用不同的格式。规则只有一条：<b>需要一点点“攒”的，用 FP32；量大、用完就扔、本来就有噪声的，用 BF16。</b></p>
+             <p>点右边任意一行（或下面的按钮），看它为什么用这个格式。</p>
+             <p>在 PyTorch 里，格式叫 <b>dtype</b>，一行代码就能换。</p>`,
+      key: '全参数训练每个参数 16 字节：BF16 权重 2 + BF16 梯度 2 + FP32 主权重 4 + Adam m 4 + Adam v 4。大头是那三份 FP32。',
+      ui(el, S) {
+        S.chUse = Lab.ui.chips(el, { options: USE.map((u, i) => ({ value: i, label: u[0].replace('优化器 ', '').replace('矩阵乘法里的', '') })), value: S.use, onChange: v => { S.use = v; } });
+        Lab.ui.code(el, 'import torch\nx = torch.randn(3)        # 默认 FP32\ny = x.to(torch.bfloat16)  # 换成 BF16\ntorch.finfo(torch.float16).max  # 65504');
+      },
     },
   ],
 
   setup(api) {
     const { ctx } = api;
-    const S = { fmt: 'bf16', vi: 0, vis: [1, 0, 0, 0], d: {} };
+    const S = { fmt: 'bf16', vi: 0, use: 0, rows: [], vis: [1, 0, 0, 0], d: {} };
     const T = (s, x, y, o = {}) => { const a = ctx.globalAlpha; g.text(ctx, s, x, y, { ...o, alpha: a * (o.alpha == null ? 1 : o.alpha) }); ctx.globalAlpha = a; };
     const box = (x, y, w, h, r, fill, stroke, lw = 1) => { g.rrect(ctx, x, y, w, h, r); if (fill) { ctx.fillStyle = fill; ctx.fill(); } if (stroke) { ctx.strokeStyle = stroke; ctx.lineWidth = lw; ctx.stroke(); } };
     const dmp = (k, v, dt, l = 8) => (S.d[k] = S.d[k] == null ? v : L.damp(S.d[k], v, l, dt));
@@ -71,7 +97,7 @@ L.chapter('precision', {
       const A = api.area, mob = api.mobile;
       S.vis = S.vis.map((v, i) => L.damp(v, i === api.step ? 1 : 0, 9, dt));
       [drawLayout, drawRange, drawAcc, drawUse].forEach((f, i) => { if (S.vis[i] > .02) { ctx.globalAlpha = S.vis[i]; f(A, t, mob, dt); ctx.globalAlpha = 1; } });
-      api.cap.textContent = ['符号 · 指数 · 尾数', '对数刻度 · 从最小正数到最大值', '就近舍入（round to nearest even）', '典型的大模型混合精度训练'][api.step] || '';
+      api.cap.textContent = ['符号 · 指数 · 尾数', '对数刻度 · 从最小正数到最大值', '就近舍入（round to nearest even）', '典型的大模型混合精度训练 · 点一行看原因'][api.step] || '';
     };
 
     function drawLayout(A, t, mob) {
@@ -148,22 +174,53 @@ L.chapter('precision', {
       if (!mob) T('误差（对数刻度）→', barX, top - 14, { size: 11, color: C.fg3 });
     }
 
-    function drawUse(A, t, mob) {
-      const rh = Math.min(mob ? 40 : 64, (A.h - 30) / USE.length), top = A.y + 10;
+    // wrap a string into lines that fit width w
+    const wrap = (str, w, size) => { g.font(ctx, size); const out = []; let line = ''; for (const c of str) { if (ctx.measureText(line + c).width > w && line) { out.push(line); line = ''; } line += c; } if (line) out.push(line); return out; };
+
+    function drawUse(A, t, mob, dt) {
       const col = id => id === 'fp32' ? C.ice : id === 'bf16' ? api.A : C.violet;
+      const gap = mob ? 6 : 8, baseH = mob ? 34 : 50, fs = mob ? 11 : 13, lh = mob ? 16 : 20;
+      const detail = USE[S.use][3].map((p, i) => wrap(`${i + 1}. ${p}`, A.w - 40, fs));
+      const openH = baseH + detail.reduce((s2, l) => s2 + l.length * lh + 6, 0) + 10;
+      let y = A.y + 6;
+      S.rows = [];
       USE.forEach(([what, id, note], i) => {
-        const y = top + i * rh, k = L.clamp(S.vis[3] * 3 - i * .2, 0, 1);
+        const on = i === S.use, h = dmp(`uh${i}`, on ? openH : baseH, dt, 10);
+        const k = L.clamp(S.vis[3] * 3 - i * .2, 0, 1);
+        S.rows.push([y, y + h]);
         ctx.save(); ctx.globalAlpha *= k;
-        box(A.x, y, A.w, rh - 10, 10, 'rgba(255,255,255,.03)', 'rgba(255,255,255,.08)');
-        T(what, A.x + 16, y + (rh - 10) / 2 - (mob ? 0 : 8), { size: mob ? 12 : 15, color: C.fg });
-        if (!mob) T(note, A.x + 16, y + (rh - 10) / 2 + 12, { size: 11.5, color: C.fg3 });
+        box(A.x, y, A.w, h, 10, on ? L.rgba(col(id), .07) : 'rgba(255,255,255,.03)', on ? L.rgba(col(id), .55) : 'rgba(255,255,255,.08)', on ? 1.3 : 1);
+        const cy = y + baseH / 2;
+        T(what, A.x + 16, cy - (mob ? 0 : 8), { size: mob ? 12 : 15, color: C.fg, weight: on ? 500 : 400 });
+        if (!mob) T(note, A.x + 16, cy + 12, { size: 11.5, color: C.fg3 });
         const tw = mob ? 56 : 84, tx = A.x + A.w - tw - 14;
-        g.glow(ctx, tx + tw / 2, y + (rh - 10) / 2, tw * .6, col(id), .18 + .08 * Math.sin(t * 2 + i));
-        box(tx, y + (rh - 10) / 2 - 13, tw, 26, 13, L.rgba(col(id), .16), L.rgba(col(id), .8));
-        T(FP().byId[id].name, tx + tw / 2, y + (rh - 10) / 2, { align: 'center', size: mob ? 11 : 13, font: 'mono', color: C.fg });
+        g.glow(ctx, tx + tw / 2, cy, tw * .6, col(id), .14 + .06 * Math.sin(t * 2 + i));
+        box(tx, cy - 13, tw, 26, 13, L.rgba(col(id), .16), L.rgba(col(id), .8));
+        T(L.fp.byId[id].name, tx + tw / 2, cy, { align: 'center', size: mob ? 11 : 13, font: 'mono', color: C.fg });
+        if (!on) T('▸', tx - 16, cy, { align: 'center', size: 11, color: C.fg4 });
+        // expanded reasons, clipped to the animated height
+        if (h > baseH + 4) {
+          ctx.save(); g.rrect(ctx, A.x, y, A.w, h, 10); ctx.clip();
+          let yy = y + baseH + 4;
+          g.line(ctx, A.x + 16, yy - 2, A.x + A.w - 16, yy - 2, L.rgba(col(id), .25), 1);
+          detail.forEach(lines => { lines.forEach((ln, j) => T(ln, A.x + (j ? 34 : 20), yy + lh / 2 + j * lh, { size: fs, color: C.fg2 })); yy += lines.length * lh + 6; });
+          ctx.restore();
+        }
         ctx.restore();
+        y += h + gap;
       });
     }
+
+    // click a row on the stage to open it
+    const onDown = e => {
+      if (api.step !== 3) return;
+      const r = api.el.getBoundingClientRect(), yy = e.clientY - r.top, xx = e.clientX - r.left, A = api.area;
+      if (xx < A.x || xx > A.x + A.w) return;
+      const i = S.rows.findIndex(([a, b]) => yy >= a && yy <= b);
+      if (i >= 0) { S.use = i; S.chUse && S.chUse.set(i); }
+    };
+    api.el.addEventListener('pointerdown', onDown);
+    S.destroy = () => api.el.removeEventListener('pointerdown', onDown);
 
     return S;
   },
