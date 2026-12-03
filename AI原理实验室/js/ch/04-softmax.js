@@ -41,7 +41,7 @@ Lab.chapter('softmax', {
       title: '交叉熵：猜对了多少“惊讶”',
       body: `<p>训练时我们知道正确答案是“好”。衡量模型好坏的方法：看它给“好”的概率 ${Lab.tex('p')}，算 ${Lab.tex('-\\ln p')}。</p>
              <p>给 100%，损失为 0；只给 1%，损失约 4.6。这就是 ${Lab.term('xent')}，语言模型训练时唯一盯着的数字。</p>`,
-      key: '训练 = 把正确答案的概率推高 = 把 −ln p 压低。',
+      key: `训练 = 把正确答案的概率推高 = 把 −ln p 压低。 交叉熵为什么是训练目标，见第 ${Lab.byId.entropy.n} 章。`,
       ui(el, S) {
         Lab.ui.slider(el, { label: '模型给“好”的打分 z', min: -2, max: 6, step: .05, value: S.z0, fmt: v => v.toFixed(2), onInput: v => { S.z0 = v; } });
         S.ro = Lab.ui.readouts(el, [['p', 'P(好)'], ['l', '损失 −ln p']]);
