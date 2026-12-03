@@ -1,6 +1,6 @@
 # AI 原理实验室
 
-从小学的加权求和，到多模态大模型，再到智能体、GPU 集群，最后在 MacBook Pro M5 上训练自己的模型。12 幕 60 章，每章一个想法、一个贯穿的例子、一幅能动手的图。
+从小学的加权求和，到数学进阶（梯度、概率、熵、扩散的数学），再到 Transformer、多模态、3D 图形学与 AI 生成 3D、智能体、GPU 集群，最后在 MacBook Pro M5 上训练自己的模型。12 幕 60 章，每章一个想法、一个贯穿的例子、一幅能动手的图。
 
 ## 打开
 
@@ -34,9 +34,9 @@ python3 -m http.server 8794
 ## 代码
 
 - `css/main.css`：设计系统（深色画布、按幕变色的极光背景、毛玻璃卡片）
-- `js/core.js`：（含 `Lab.m3`：一个用 Canvas 2D 画 3D 网格的小渲染器）章节清单、概念词典、滚动叙事引擎、画布与 UI 组件；`Lab.fp` 是各种数字格式（FP32/BF16/FP16/FP8/FP4）的舍入工具
+- `js/core.js`：章节清单、概念词典、滚动叙事引擎、画布与 UI 组件；`Lab.m3` 是用 Canvas 2D 画 3D 网格的小渲染器；`Lab.fp` 是各种数字格式（FP32 / BF16 / FP16 / FP8 / FP4）的舍入工具
 - `js/app.js`：路由、页面转场、侧边导航、⌘K 搜索、概念悬浮卡
 - `js/home.js`：首页（粒子沿 x_t = (1−t)x₀ + tε 从噪声汇聚成文字）
 - `js/ch/NN-*.js`：每章一个文件，`Lab.chapter(id, { steps, setup })`
 
-新增一章：在 `core.js` 的 `Lab.manifest` 里加一行，写 `js/ch/` 下的文件，再在 `index.html` 里引用。
+新增一章：在 `core.js` 的 `Lab.manifest` 里加一行，写 `js/ch/` 下的文件，再在 `index.html` 里引用。章节编号由清单顺序决定，正文里引用别的章节请用 `Lab.byId[id].n`，不要写死数字。

@@ -69,7 +69,7 @@ L.chapter('mesh-health', {
       title: '检查清单与修复',
       body: `<p>拿到一个模型（尤其是 AI 生成或扫描的），先过一遍检查清单：<b>水密？流形？法线一致？只有一块？面数合理？</b></p>
              <p>常用修复：补洞、删除非流形结构、统一法线、删碎片；严重时干脆“体素化再重新提取表面”，得到一个干净的新网格。</p>`,
-      key: '这正是第八幕里 AI 生成模型的“后处理”在做的事。',
+      key: '这正是下一幕「AI + 3D 生成」里 AI 生成模型的“后处理”在做的事。',
       ui(el, S) {
         Lab.ui.chips(el, { options: KINDS.map(([v, l]) => ({ value: v, label: l })), value: S.kind, onChange: v => { S.kind = v; S.fix = 0; S.segFix.set(0); } });
         S.segFix = Lab.ui.seg(el, { options: [{ value: 0, label: '有问题' }, { value: 1, label: '修复后' }], value: S.fix, onChange: v => { S.fix = v; } });
