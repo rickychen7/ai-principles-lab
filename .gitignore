@@ -6,13 +6,7 @@
 *.wav
 *.mp3
 
-# 视频制作的中间产物（pipeline/ 会重新生成），只保留分镜和字幕
-AI原理科普视频/work/*
-!AI原理科普视频/work/shots.json
-!AI原理科普视频/work/shots_timed.json
-!AI原理科普视频/work/subs.ass
-!AI原理科普视频/work/subs.srt
-!AI原理科普视频/work/chapters.txt
-!AI原理科普视频/work/chapter-outline.txt
+# 科普视频的制作程序和素材只留在本地，不上传
+AI原理科普视频/
 
 __pycache__/
