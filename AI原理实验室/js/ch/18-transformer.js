@@ -77,7 +77,7 @@ L.chapter('transformer', {
       title: '残差流：每一层只“加一点”',
       body: `<p>每个 token 的向量像一条河，从第 1 层一直流到第 32 层，这叫 ${Lab.term('resstream')}。每一层的注意力和前馈网络都<b>不替换</b>它，只是往里加一点东西。每次读取前，先用 ${Lab.term('rmsnorm')} 把它的大小调整到合适的范围。</p>
              <p>拖动滑块：如果在第 n 层就把向量拿去和词表比对（研究里叫“logit lens”），会发现越往深层，模型对下一个字越有把握。</p>`,
-      key: '浅层的猜测很泛（“的”“了”），深层才确定成“很”。理解是一层一层“加”出来的。',
+      key: `浅层的猜测很泛（“的”“了”），深层才确定成“很”。理解是一层一层“加”出来的。残差为什么这么重要，见第 ${Lab.byId.residual.n} 章。`,
       ui(el, S) { Lab.ui.slider(el, { label: '在第几层偷看一眼', min: 0, max: 32, step: 1, value: S.layer, fmt: v => `第 ${v} 层`, onInput: v => { S.layer = v; } }); },
     },
     {
