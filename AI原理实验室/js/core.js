@@ -47,6 +47,7 @@ Lab.manifest = [
   { id: 'cnn',          act: 4, grade: '原理', title: '卷积与残差', en: 'CNN & ResNet',       lede: '一个 3×3 的小窗口在图上滑一遍，就能找出边缘。叠几十层，再加一条“抄近道”的连线，就能认出猫。' },
   { id: 'seq-models',   act: 4, grade: '原理', title: '从 RNN 到 Transformer', en: 'RNN → Transformer', lede: '读一句话，可以一个字一个字往下读，也可以所有字同时互相看。后者赢了，它叫 Transformer。' },
   { id: 'transformer',  act: 4, grade: '原理', title: 'Transformer 全解剖', en: 'Inside the Transformer', lede: '跟着一句话穿过 Llama 3 8B：旋转位置、Q/K/V、32 个头、前馈网络、残差流，最后和 12.8 万个词逐一比对。' },
+  { id: 'ffn',          act: 4, grade: '原理', title: 'FFN：模型的记忆在哪里', en: 'Feed-Forward Networks', lede: 'Attention 负责收集，FFN 负责回忆：一张压缩的键值查找表，占了模型约 70% 的参数。看它怎么存知识、怎么被改、生成每个字要读多少权重。' },
   { id: 'residual',     act: 4, grade: '原理', title: '残差连接详解', en: 'Residual Connections', lede: 'y = x + F(x)：一个加号，让网络从 20 层长到上百层。它到底解决了什么、梯度怎么流、归一化该放哪。' },
   { id: 'swin',         act: 4, grade: '原理', title: '视觉 Transformer：ViT 与 Swin', en: 'ViT & Swin', lede: '图片也能用 Transformer。全局比对太贵，就切成小窗口、隔层错开、逐级缩小。' },
   { id: 'loop-transformer', act: 4, grade: '原理', title: '循环 Transformer', en: 'Looped Transformers', lede: '同一组层反复用：参数不变，想得更深。难的题多转几圈，在向量里“思考”。' },
